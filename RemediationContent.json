@@ -1,0 +1,1640 @@
+{
+  "$schema": "remediation-schema-v3",
+  "$version": 3,
+  "$generated": "2026-03-24",
+  "ENGINE-ERROR": {
+    "title": "Assessment engine failure",
+    "what": "The engine stopped before it finished. This is a collection and assessment-integrity issue, not a confirmed tenant control result.",
+    "why": "When an engine fails, the affected workload loses authoritative coverage and the posture score may be withheld until evidence collection succeeds.",
+    "how": [
+      "Review the error message in the finding evidence and identify whether the failure is caused by code drift, missing helper functions, permissions, or an API response shape change.",
+      "Confirm the required Microsoft Graph permissions are granted to the signed-in operator.",
+      "Correct the root cause and rerun the assessment before presenting the affected coverage area as complete.",
+      "Do not treat the affected workload as client-deliverable until the rerun completes and the engine error finding is cleared."
+    ],
+    "validate": [
+      "Confirm the engine completes successfully on the next run.",
+      "Confirm findings for the affected coverage area are present and no engine error finding remains.",
+      "Confirm the run no longer shows a withheld-score or non-deliverable coverage state because of this engine."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/graph/permissions-overview",
+      "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/?view=graph-powershell-1.0"
+    ],
+    "ownerHint": "Assessment Operator",
+    "zeroTrustPillar": "Infrastructure",
+    "ztPrinciple": "",
+    "scoreWeight": 0,
+    "evidenceExpectations": [
+      "Successful rerun evidence should show the engine completed and produced normal findings for the affected workload with no replacement engine-error record."
+    ],
+    "evidenceStrength": "Assessment integrity",
+    "reviewTriggers": [
+      "Use this remediation when the finding represents runtime or collection failure rather than a tenant control misconfiguration."
+    ],
+    "coverageImpact": "This is a coverage and assessment-integrity issue. In strict delivery mode it can block client delivery and cause the posture score to be withheld until evidence collection succeeds.",
+    "deliveryBlocking": true
+  },
+  "EXO-000": {
+    "title": "Restore Exchange Online data collection",
+    "what": "The Exchange Online engine could not collect data because the ExchangeOnlineManagement module was not connected or the required cmdlets were unavailable.",
+    "why": "Without Exchange Online data, all email security findings are skipped, authoritative coverage is incomplete, and the posture score may be withheld for client delivery.",
+    "how": [
+      "Confirm the ExchangeOnlineManagement PowerShell module is installed by running Install-Module ExchangeOnlineManagement if needed.",
+      "Confirm the app registration has Exchange.ManageAsApp API permission.",
+      "Confirm the account is assigned the Exchange Administrator or Global Reader role.",
+      "Rerun the assessment after the module and permissions are confirmed.",
+      "Do not present the Exchange Online section as complete until the rerun succeeds and EXO coverage is restored."
+    ],
+    "validate": [
+      "Confirm the EXO engine completes without errors on the next run.",
+      "Confirm EXO findings appear in the report.",
+      "Confirm the run no longer shows EXO as a coverage failure or score-withholding cause."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/powershell/exchange/connect-to-exchange-online-powershell"
+    ],
+    "ownerHint": "Exchange Admin / Assessment Operator",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 0,
+    "evidenceExpectations": [
+      "Successful rerun evidence should show the Exchange Online collector connected, executed the required cmdlets, and produced EXO findings without an EXO-000 coverage record."
+    ],
+    "evidenceStrength": "Assessment integrity",
+    "reviewTriggers": [
+      "Use this remediation when Exchange Online collection failed because of module connectivity, permissions, or runtime command availability."
+    ],
+    "coverageImpact": "This is a workload coverage failure, not a tenant control conclusion. It can make the Exchange Online section non-deliverable until the evidence path is repaired and rerun.",
+    "deliveryBlocking": true
+  },
+  "EXO-001": {
+    "title": "Configure and enable an anti-phishing policy",
+    "what": "The tenant has no enabled anti-phishing policy, leaving it without impersonation protection, spoof intelligence enforcement, or phishing-specific action logic.",
+    "why": "Without an anti-phishing policy, attackers can impersonate executives, partners, or trusted domains with no detection or blocking layer in the mail flow.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Email and Collaboration > Policies and Rules > Threat Policies > Anti-phishing.",
+      "Review the Default policy and confirm it is enabled.",
+      "Enable impersonation protection for key users such as executives and administrators and for key domains.",
+      "Enable spoof intelligence and set the action for detected spoofs to move to junk or quarantine.",
+      "Consider applying the Standard or Strict preset security policy as a baseline for full coverage."
+    ],
+    "validate": [
+      "Confirm at least one anti-phishing policy is in Enabled state.",
+      "Confirm impersonation protection is active for at least global admins and executives."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 8
+  },
+  "EXO-002": {
+    "title": "Harden the bulk email threshold on the anti-spam policy",
+    "what": "The default anti-spam inbound policy has a Bulk Complaint Level (BCL) threshold above 6, which allows a higher volume of bulk commercial email to reach user inboxes without filtering.",
+    "why": "A permissive BCL threshold increases the likelihood that bulk phishing campaigns or malicious mass-mail bypass spam filters and reach end users.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Anti-spam.",
+      "Edit the Default inbound spam filter policy.",
+      "Set the Bulk email threshold (BCL) to 6 or lower.",
+      "Set the Bulk action to Move to Junk Email folder or Quarantine depending on the tenant's tolerance.",
+      "Review the action for High confidence spam and set it to Quarantine with a short retention period."
+    ],
+    "validate": [
+      "Confirm the Default inbound spam policy has a BCL threshold of 6 or lower.",
+      "Confirm the Bulk action is set to Junk or Quarantine."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/anti-spam-policies-configure"
+    ],
+    "ownerHint": "Exchange Admin",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "EXO-003": {
+    "title": "Enable Safe Links protection for email",
+    "what": "No enabled Safe Links policy exists, leaving email URLs unscanned and unblocked at click time.",
+    "why": "Without Safe Links, malicious URLs in email are not detonated or rewritten, so time-of-click attacks succeed even when the sending domain passes all mail authentication checks.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Safe Links.",
+      "Create a new policy or enable the default policy.",
+      "Apply the policy to all recipients or at minimum to all internal users.",
+      "Enable URL scanning for email messages and Microsoft Teams.",
+      "Enable click protection and set the action for blocked URLs to redirect users to a warning page."
+    ],
+    "validate": [
+      "Confirm at least one Safe Links policy is in Enabled state and targets the intended recipient scope.",
+      "Confirm URL wrapping is active for inbound email."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/safe-links-policies-configure"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 8
+  },
+  "EXO-004": {
+    "title": "Enable Safe Attachments protection for email",
+    "what": "No enabled Safe Attachments policy exists, so inbound attachments are not detonated in a sandbox environment before delivery.",
+    "why": "Without Safe Attachments, malware delivered as email attachments is not blocked before it reaches the recipient's mailbox, making the first line of defense dependent entirely on endpoint protection.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Safe Attachments.",
+      "Create a new policy or enable the Default policy.",
+      "Set the action for unknown malware to Block or Dynamic Delivery.",
+      "Enable Safe Attachments for SharePoint, OneDrive, and Microsoft Teams at the tenant level.",
+      "Apply the policy to all internal recipients."
+    ],
+    "validate": [
+      "Confirm at least one Safe Attachments policy is Enabled and targets the full internal user population.",
+      "Confirm the attachment action is set to Block or Dynamic Delivery."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-policies-configure"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 8
+  },
+  "EXO-005": {
+    "title": "Enable DKIM signing for all verified domains",
+    "what": "One or more verified tenant domains have DKIM signing disabled, meaning outbound email from those domains lacks a cryptographic signature to prove authenticity.",
+    "why": "Without DKIM signing, receiving mail servers cannot verify that outbound email genuinely originated from the tenant, making domain spoofing easier and reducing deliverability trust.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Email Authentication Settings > DKIM.",
+      "For each affected domain, select the domain and click Enable.",
+      "If the DKIM CNAME records are not yet published in DNS, follow the instructions to add the two CNAME records to the domain's DNS zone.",
+      "Wait for DNS propagation and confirm that DKIM shows as Enabled in the portal.",
+      "Repeat for every affected domain listed in the finding."
+    ],
+    "validate": [
+      "Confirm DKIM signing is Enabled for every verified domain in the tenant.",
+      "Confirm the DKIM CNAME records are correctly published and resolving in DNS."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure"
+    ],
+    "ownerHint": "Exchange Admin / DNS Owner",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "EXO-006": {
+    "title": "Enable modern authentication for Exchange Online",
+    "what": "Modern authentication (OAuth 2.0) is disabled for Exchange Online, meaning the tenant relies on basic authentication or legacy protocol flows for client connections.",
+    "why": "Without modern authentication, Conditional Access policies cannot control Exchange Online access, and clients authenticate without MFA enforcement regardless of identity policy settings.",
+    "how": [
+      "Connect to Exchange Online PowerShell and run Set-OrganizationConfig -OAuth2ClientProfileEnabled $true.",
+      "Verify that modern authentication is now enabled by running Get-OrganizationConfig | Select-Object OAuth2ClientProfileEnabled.",
+      "Confirm that Outlook and mobile clients reconnect using modern auth flows.",
+      "Create a Conditional Access policy blocking legacy authentication protocols for Exchange Online if one does not already exist."
+    ],
+    "validate": [
+      "Confirm OAuth2ClientProfileEnabled is set to True in the organization configuration.",
+      "Confirm legacy authentication is blocked by Conditional Access or disabled at the protocol level."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online"
+    ],
+    "ownerHint": "Exchange Admin",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Verify Explicitly",
+    "scoreWeight": 10
+  },
+  "EXO-007": {
+    "title": "Disable basic authentication for all Exchange protocols",
+    "what": "One or more Exchange Online authentication policies have basic authentication enabled for protocols such as POP, IMAP, SMTP AUTH, MAPI, or ActiveSync.",
+    "why": "Basic authentication transmits credentials without MFA enforcement and cannot be controlled by Conditional Access, making it a common attack vector for credential stuffing and password spray campaigns.",
+    "how": [
+      "In the Microsoft 365 admin center, navigate to Settings > Org Settings > Modern Authentication and disable all legacy authentication toggles.",
+      "Alternatively, use Exchange Online PowerShell to update each authentication policy with Set-AuthenticationPolicy and set all AllowBasicAuth* parameters to $false.",
+      "Create a default authentication policy with all basic auth options disabled and assign it as the org-wide default using Set-OrganizationConfig -DefaultAuthenticationPolicy.",
+      "Create a Conditional Access policy blocking legacy authentication clients as a defense-in-depth layer."
+    ],
+    "validate": [
+      "Confirm no authentication policy has any AllowBasicAuth* property set to True.",
+      "Confirm a Conditional Access policy blocks legacy authentication protocols for Exchange Online."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online"
+    ],
+    "ownerHint": "Exchange Admin / Messaging Engineering",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Verify Explicitly",
+    "scoreWeight": 8
+  },
+  "EXO-008": {
+    "title": "Enable mailbox auditing for the organization",
+    "what": "Mailbox auditing is disabled at the organization level, meaning mailbox access, permission changes, and item operations are not logged by default.",
+    "why": "Without mailbox audit logs, security investigations cannot reconstruct who accessed a mailbox, what items were read or deleted, or when delegate access was used.",
+    "how": [
+      "Connect to Exchange Online PowerShell and run Set-OrganizationConfig -AuditDisabled $false.",
+      "Confirm the setting by running Get-OrganizationConfig | Select-Object AuditDisabled.",
+      "Review the default audit actions for owner, delegate, and admin access using Get-MailboxAuditBypassAssociation to identify any mailboxes that explicitly bypass auditing.",
+      "Document or remove unjustified bypass entries."
+    ],
+    "validate": [
+      "Confirm AuditDisabled is set to False in the organization configuration.",
+      "Confirm mailbox audit events are appearing in the unified audit log for a test mailbox."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/purview/audit-mailboxes"
+    ],
+    "ownerHint": "Exchange Admin / Compliance Team",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "EXO-009": {
+    "title": "Restrict automatic external email forwarding",
+    "what": "The Default remote domain allows automatic external email forwarding, meaning users or inbox rules can silently forward all mailbox content to external addresses.",
+    "why": "Unrestricted auto-forwarding is one of the most common data exfiltration paths in compromised Microsoft 365 environments, often enabled by attackers as a persistence mechanism.",
+    "how": [
+      "Connect to Exchange Online PowerShell and run Set-RemoteDomain Default -AutoForwardEnabled $false.",
+      "Create a transport rule that rejects or blocks outbound messages where the message type is AutoForward if not already covered by the remote domain setting.",
+      "Review existing mailbox rules and SMTP forwarding settings using Get-Mailbox -Filter {ForwardingAddress -ne $null} or Get-Mailbox -Filter {ForwardingSmtpAddress -ne $null} and remove forwarding that is not explicitly authorized.",
+      "Document any approved external forwarding exceptions through a formal change process."
+    ],
+    "validate": [
+      "Confirm the Default remote domain has AutoForwardEnabled set to False.",
+      "Confirm no mailboxes have unauthorized ForwardingAddress or ForwardingSmtpAddress values.",
+      "Confirm a transport rule is in place to block or audit auto-forwarded external messages."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/outbound-spam-policies-external-email-forwarding"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 8
+  },
+  "EXO-010": {
+    "title": "Restrict unrestricted inbound connectors",
+    "what": "One or more enabled inbound connectors accept email from any IP address or any sender domain without restriction, creating an unrestricted mail relay path into the tenant.",
+    "why": "An unrestricted inbound connector allows any external server to inject email directly into the tenant, bypassing Exchange Online Protection filtering and making it trivial to spoof internal senders.",
+    "how": [
+      "Review each inbound connector using Get-InboundConnector in Exchange Online PowerShell.",
+      "For each connector that has no SenderIPAddresses restriction and no SenderDomains restriction, add an explicit IP range or domain restriction that matches only the legitimate sending system.",
+      "Disable connectors that are no longer in use.",
+      "Confirm with the owning application or mail system team that the restriction does not break legitimate mail flow before saving changes."
+    ],
+    "validate": [
+      "Confirm every enabled inbound connector has at least one SenderIPAddresses entry or a specific SenderDomains restriction.",
+      "Confirm no connector accepts from all senders without restriction."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-to-route-mail"
+    ],
+    "ownerHint": "Exchange Admin",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "EXO-011": {
+    "title": "Enable the Exchange admin audit log",
+    "what": "The Exchange Online admin audit log is disabled, so administrative configuration changes made by Exchange administrators are not recorded.",
+    "why": "Without admin audit logging, it is impossible to detect or investigate unauthorized configuration changes, such as disabling mail filtering rules or adding connector bypasses.",
+    "how": [
+      "Connect to Exchange Online PowerShell and run Set-AdminAuditLogConfig -AdminAuditLogEnabled $true.",
+      "Set a minimum audit log age of 90 days using Set-AdminAuditLogConfig -AdminAuditLogAgeLimit 90.",
+      "Confirm the setting by running Get-AdminAuditLogConfig | Select-Object AdminAuditLogEnabled, AdminAuditLogAgeLimit."
+    ],
+    "validate": [
+      "Confirm AdminAuditLogEnabled is set to True.",
+      "Confirm the log age limit is set to at least 90 days."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/exchange/security-and-compliance/exchange-auditing-reports/view-administrator-audit-log"
+    ],
+    "ownerHint": "Exchange Admin / Compliance Team",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "EXO-012": {
+    "title": "Enable unified audit log ingestion",
+    "what": "Unified audit log ingestion is not enabled, so Microsoft 365 workload audit events are not being captured in the centralized audit record.",
+    "why": "Without the unified audit log, forensic investigation of security incidents across Exchange, SharePoint, Teams, and other workloads is severely limited or impossible.",
+    "how": [
+      "Connect to Exchange Online PowerShell and run Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true.",
+      "Confirm the setting by running Get-AdminAuditLogConfig | Select-Object UnifiedAuditLogIngestionEnabled.",
+      "Allow up to 60 minutes for ingestion to begin after enabling.",
+      "Confirm audit events are appearing in the Microsoft Purview compliance portal under Audit > Search."
+    ],
+    "validate": [
+      "Confirm UnifiedAuditLogIngestionEnabled is set to True.",
+      "Confirm audit events from Exchange, SharePoint, and Teams appear in the audit log search within 24 hours of enabling."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/purview/audit-log-enable-disable"
+    ],
+    "ownerHint": "Exchange Admin / Compliance Team",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "EXO-013": {
+    "title": "Configure outbound spam notification recipients",
+    "what": "The Default outbound spam filter policy does not notify any recipient when a user account is detected sending spam, meaning compromised accounts may continue sending for hours without alert.",
+    "why": "Without outbound spam notifications, account compromise that results in mass mailing often goes undetected until external blocklists flag the tenant domain.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Anti-spam.",
+      "Open the Default outbound spam filter policy.",
+      "Enable the option to notify specific people when a sender is blocked for sending outbound spam.",
+      "Add the security team or Exchange admin distribution list as the notification recipient.",
+      "Also enable the copy option to send a copy of suspicious outbound messages to a monitored mailbox if appropriate."
+    ],
+    "validate": [
+      "Confirm at least one notification recipient is configured on the Default outbound spam filter policy.",
+      "Confirm the security team receives a test notification after saving the change."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-configure"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 3
+  },
+  "EXO-014": {
+    "title": "Set high confidence phishing action to quarantine",
+    "what": "The Default anti-phishing policy is not configured to quarantine high confidence phishing messages, so they may be delivered to the Junk Email folder instead of being fully isolated.",
+    "why": "High confidence phishing messages delivered to the Junk Email folder are still accessible to users who may open them, click links, or forward them, reducing the effectiveness of the detection.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Anti-phishing.",
+      "Open the Default policy.",
+      "Set the action for High confidence phishing to Quarantine message.",
+      "Set the quarantine policy for high confidence phishing to a strict policy that does not allow user release without admin approval.",
+      "Review and apply the same action in any custom anti-phishing policies."
+    ],
+    "validate": [
+      "Confirm the Default anti-phishing policy has High confidence phishing action set to Quarantine.",
+      "Confirm the quarantine policy requires admin approval for user-requested release of phishing messages."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "EXO-015": {
+    "title": "Remove transport rules that bypass spam filtering",
+    "what": "One or more transport rules set the Spam Confidence Level (SCL) to -1, bypassing Exchange Online Protection spam filtering for matching messages without a narrowly scoped sender condition.",
+    "why": "Transport rules that bypass spam filtering for broad or unrestricted senders create a deliberate gap in mail security that attackers can exploit by sending from addresses that match the bypass condition.",
+    "how": [
+      "In Exchange Online PowerShell, run Get-TransportRule | Where-Object {$_.SetSCL -eq -1} to list all SCL bypass rules.",
+      "For each rule, review whether the sender conditions are sufficiently narrow, such as specific IP ranges, specific verified partner domains, or connector-restricted senders.",
+      "Remove or disable rules that apply to broad sender conditions.",
+      "Replace necessary bypass rules with connector-scoped trust rather than SCL overrides.",
+      "Document any remaining bypass rules with a named owner and business justification."
+    ],
+    "validate": [
+      "Confirm no transport rule sets SCL to -1 for an unrestricted sender population.",
+      "Confirm any remaining SCL -1 rules are scoped to specific trusted connector paths with a documented justification."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rules"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "EXO-016": {
+    "title": "Enable targeted user impersonation protection",
+    "what": "No anti-phishing policy has targeted user impersonation protection enabled with a defined list of protected users such as executives or administrators.",
+    "why": "Without targeted user impersonation protection, attackers can send email that appears to come from named executives or key employees without triggering impersonation-specific detection logic.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Anti-phishing.",
+      "Edit the Default policy or create a custom policy.",
+      "Enable Targeted user impersonation protection and add the display names and email addresses of executives, global admins, and any other high-value users.",
+      "Set the action for impersonation-detected messages to Quarantine or Move to Junk.",
+      "Enable mailbox intelligence to improve impersonation detection accuracy."
+    ],
+    "validate": [
+      "Confirm at least one enabled anti-phishing policy has EnableTargetedUserProtection set to True with a non-empty TargetedUsersToProtect list.",
+      "Confirm the impersonation action is set to Quarantine or Junk."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "EXO-017": {
+    "title": "Review mail-enabled security groups",
+    "what": "Mail-enabled security groups exist in the tenant and should be reviewed to confirm their membership, external email accessibility, and purpose are still current.",
+    "why": "Stale or overly broad mail-enabled security groups can expose internal distribution paths to unintended senders or grant access to resources through group membership that is no longer valid.",
+    "how": [
+      "Export the list of mail-enabled security groups using Get-DistributionGroup -RecipientTypeDetails MailUniversalSecurityGroup in Exchange Online PowerShell.",
+      "For each group, review its membership, require sender authentication setting, and whether it accepts external email.",
+      "Remove groups that are no longer in use.",
+      "Restrict groups that accept external email to approved external senders only.",
+      "Align group membership with the principle of least privilege."
+    ],
+    "validate": [
+      "Confirm stale or unused mail-enabled security groups are removed.",
+      "Confirm remaining groups have a named owner and documented purpose.",
+      "Confirm external sender access is restricted where not required."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/exchange/recipients/mail-enabled-security-groups"
+    ],
+    "ownerHint": "Exchange Admin / Messaging Governance",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 3
+  },
+  "EXO-018": {
+    "title": "Block sign-in for shared mailbox accounts",
+    "what": "One or more accounts with no assigned licenses and with sign-in enabled may be shared mailboxes, service accounts, or orphaned accounts that should have sign-in blocked.",
+    "why": "Shared mailboxes and unattended accounts with sign-in enabled are frequently targeted in credential attacks because they often have weak or static passwords and no MFA enrollment.",
+    "how": [
+      "Identify shared mailboxes using Get-Mailbox -RecipientTypeDetails SharedMailbox in Exchange Online PowerShell.",
+      "For each shared mailbox, confirm that the associated directory account has sign-in blocked by using Microsoft Graph, Microsoft 365 admin tooling, or the tenant's standard identity administration workflow.",
+      "Confirm that service and resource accounts that do not require interactive sign-in also have sign-in blocked.",
+      "Review any accounts with no license and sign-in enabled that are not shared mailboxes and remediate accordingly."
+    ],
+    "validate": [
+      "Confirm all shared mailbox accounts have interactive sign-in blocked in the tenant directory.",
+      "Confirm no shared mailbox account appears in sign-in logs after blocking."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes"
+    ],
+    "ownerHint": "Exchange Admin / Access Governance",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 6,
+    "evidenceExpectations": [
+      "Authoritative evidence should map shared mailbox objects directly to their associated directory accounts and confirm interactive sign-in is blocked on those identities."
+    ],
+    "evidenceStrength": "Heuristic review",
+    "reviewTriggers": [
+      "Treat indirect indicators such as unlicensed enabled accounts as review prompts rather than proof that an account is a shared mailbox."
+    ],
+    "coverageImpact": "This check should not be interpreted as a firm tenant-wide control result unless shared mailbox identity mapping is confirmed directly.",
+    "deliveryBlocking": false
+  },
+  "EXO-019": {
+    "title": "Verify TLS configuration on Exchange Online connectors",
+    "what": "TLS version enforcement on inbound and outbound connectors could not be confirmed automatically and requires manual review to ensure legacy TLS versions are not permitted.",
+    "why": "Connectors that accept TLS 1.0 or 1.1 are vulnerable to downgrade attacks and cipher suite weaknesses that undermine the confidentiality of mail transport.",
+    "how": [
+      "Review each inbound and outbound connector using Get-InboundConnector and Get-OutboundConnector in Exchange Online PowerShell.",
+      "Check the TlsSettings and RequireTls properties on each connector.",
+      "Confirm that connectors requiring certificate-based TLS are set to TlsDomain with a specific expected certificate.",
+      "Review partner connectors to confirm they enforce TLS 1.2 or higher.",
+      "Work with partner organizations to upgrade connectors that accept legacy TLS if identified."
+    ],
+    "validate": [
+      "Confirm all active connectors that carry sensitive mail traffic require TLS and are configured with a TlsDomain setting or equivalent certificate check.",
+      "Confirm no connector explicitly allows TLS 1.0 or 1.1."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner"
+    ],
+    "ownerHint": "Exchange Admin",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Verify Explicitly",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Authoritative evidence should show connector-by-connector TLS requirements, TlsSettings, and partner enforcement details rather than relying on tenant-level proxy indicators."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when the assessment has connector metadata but cannot prove TLS minimum-version enforcement directly for every partner path."
+    ],
+    "coverageImpact": "This is a valid security requirement, but the result remains review-based until connector-level TLS settings are verified directly.",
+    "deliveryBlocking": false
+  },
+  "EXO-020": {
+    "title": "Publish an SPF record for the primary domain",
+    "what": "No Sender Policy Framework (SPF) TXT record was found for the tenant's primary domain, meaning receiving mail servers cannot verify which servers are authorized to send email on behalf of the domain.",
+    "why": "Without an SPF record, the primary domain is trivially spoofable and legitimate outbound email is more likely to be rejected or marked as spam by recipient mail servers.",
+    "how": [
+      "Identify all mail-sending services used by the tenant, including Exchange Online, third-party marketing platforms, and on-premises relay systems.",
+      "Construct an SPF record that authorizes all legitimate sending sources, starting with include:spf.protection.outlook.com for Exchange Online.",
+      "Publish the record as a TXT record at the root of the primary domain, such as v=spf1 include:spf.protection.outlook.com -all.",
+      "Use ~all initially and move to -all after confirming no legitimate sources are missing.",
+      "Repeat for each additional sending domain in the tenant."
+    ],
+    "validate": [
+      "Confirm a TXT record containing v=spf1 exists at the primary domain root.",
+      "Confirm the record includes spf.protection.outlook.com.",
+      "Confirm the record ends with -all or ~all and does not exceed 10 DNS lookups."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/email-authentication-spf-configure"
+    ],
+    "ownerHint": "Exchange Admin / DNS Owner",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "SPO-000": {
+    "title": "Restore SharePoint Online data collection",
+    "what": "The SharePoint Online engine could not establish a working assessment connection to the SharePoint admin service. This is a collection-path issue caused by missing module support, missing permissions, a wrong SharePoint admin URL, or an unsupported or failed authentication path rather than a confirmed tenant security control result.",
+    "why": "Without SharePoint Online data, all SPO security findings are skipped, data protection coverage is incomplete, and the posture score may be withheld for client delivery.",
+    "how": [
+      "Confirm the Microsoft.Online.SharePoint.PowerShell module is installed by running Install-Module Microsoft.Online.SharePoint.PowerShell if needed.",
+      "Confirm the account running the assessment has the SharePoint Administrator role or an equivalent administrative role that can connect to the SharePoint admin service.",
+      "Confirm the actual SharePoint admin center URL from the tenant portal or browser sign-in flow and verify it matches the URL used by the assessment, such as https://<tenantname>-admin.sharepoint.com.",
+      "Retry the connection using a supported authentication path for the installed SharePoint Online module version and clear any stale SharePoint Online session state if the same PowerShell session was used for previous attempts.",
+      "Rerun the assessment after resolving the module, role, admin URL, or authentication path issue.",
+      "Do not present the SharePoint Online section as complete until the rerun succeeds and SPO coverage is restored."
+    ],
+    "validate": [
+      "Confirm the SharePoint admin center URL used by the assessment matches the tenant's actual admin center URL and that the operator account has the SharePoint Administrator role.",
+      "Confirm the SPO engine completes without errors on the next run after the connection or authentication issue is resolved.",
+      "Confirm SPO findings appear in the report.",
+      "Confirm the run no longer shows SPO as a coverage failure or score-withholding cause."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online"
+    ],
+    "ownerHint": "SharePoint Admin / Assessment Operator",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 0,
+    "evidenceExpectations": [
+      "Successful rerun evidence should show the SharePoint Online collector connected, retrieved tenant settings and site inventory, and produced SPO findings without an SPO-000 coverage record."
+    ],
+    "evidenceStrength": "Assessment integrity",
+    "reviewTriggers": [
+      "Use this remediation when SharePoint Online collection failed because of module connectivity, missing admin role permissions, an incorrect admin URL, or a failed or unsupported authentication path."
+    ],
+    "coverageImpact": "This is a workload coverage failure, not a tenant control conclusion. It can make the SharePoint Online section non-deliverable until the evidence path is repaired and rerun.",
+    "deliveryBlocking": true
+  },
+  "SPO-001": {
+    "title": "Restrict the tenant-level external sharing setting",
+    "what": "The SharePoint Online tenant external sharing setting allows sharing with all external users including those outside the organization's existing guest directory.",
+    "why": "A permissive tenant sharing setting makes it easy for users to inadvertently share sensitive documents or entire site contents with external parties who have no governance relationship with the organization.",
+    "how": [
+      "Navigate to SharePoint admin center > Policies > Sharing.",
+      "Set the SharePoint external sharing level to Existing guests only or lower.",
+      "Set the OneDrive sharing level to match or be more restrictive than SharePoint.",
+      "Apply the setting and review any sites that have a sharing level above the new tenant default.",
+      "Adjust site-level exceptions only where there is a documented business need and a named owner."
+    ],
+    "validate": [
+      "Confirm the tenant external sharing setting is set to Existing guests only or Disabled.",
+      "Confirm no sites have a sharing level that exceeds the new tenant default without documented approval."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off"
+    ],
+    "ownerHint": "SharePoint Admin / Data Governance",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 8
+  },
+  "SPO-002": {
+    "title": "Enforce expiry on anonymous sharing links",
+    "what": "Anonymous (Anyone) sharing links have no expiry configured, meaning shared content remains publicly accessible indefinitely after the link is created.",
+    "why": "Links without expiry create permanent public access to documents even after the project, contract, or relationship that justified the share has ended, with no automatic revocation mechanism.",
+    "how": [
+      "Navigate to SharePoint admin center > Policies > Sharing.",
+      "Under Other settings, enable the option to set an expiration date for Anyone links and set it to 30 days or fewer.",
+      "Notify users that existing Anyone links will not be retroactively expired but future links will have the configured expiry.",
+      "Consider running a review of existing Anyone links using SharePoint site sharing reports to identify high-risk legacy shares."
+    ],
+    "validate": [
+      "Confirm RequireAnonymousLinksExpireInDays is set to a value between 1 and 30.",
+      "Confirm new Anyone links created after the change have an automatic expiry applied."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off"
+    ],
+    "ownerHint": "SharePoint Admin / Data Governance",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 7
+  },
+  "SPO-003": {
+    "title": "Change the default sharing link type to internal or direct",
+    "what": "The default sharing link type is set to Anyone (anonymous), so when users click Share the default link presented grants public access without requiring a Microsoft 365 account.",
+    "why": "A default Anyone link means users sharing documents without thinking take the least secure path, resulting in broad accidental exposure of sensitive content.",
+    "how": [
+      "Navigate to SharePoint admin center > Policies > Sharing.",
+      "Under Default link type, change the setting from Anyone to People in your organization or Specific people.",
+      "Save the change.",
+      "Communicate to users that the share dialog default has changed so they are aware links will now require sign-in or explicit recipient selection by default."
+    ],
+    "validate": [
+      "Confirm DefaultSharingLinkType is set to Internal or Direct.",
+      "Confirm new sharing links created by users default to requiring sign-in rather than anonymous access."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/change-default-sharing-link"
+    ],
+    "ownerHint": "SharePoint Admin",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5
+  },
+  "SPO-004": {
+    "title": "Restrict SharePoint access from unmanaged devices",
+    "what": "The SharePoint Online unmanaged device access policy allows full browser access from devices that are not organization-managed, compliant, or otherwise verified as trusted.",
+    "why": "Unmanaged devices that can download and synchronize SharePoint content bypass endpoint controls, so a lost or stolen personal device may contain copies of sensitive files with no remote wipe capability.",
+    "how": [
+      "Navigate to SharePoint admin center > Policies > Access Control > Unmanaged devices.",
+      "Set the policy to Allow limited, web-only access to restrict unmanaged devices to browser-only access with no download, print, or sync.",
+      "Alternatively, set the policy to Block access if the organization's data classification warrants it.",
+      "Coordinate with the Conditional Access team to ensure the corresponding session policy is correctly enforced for app-enforced restrictions."
+    ],
+    "validate": [
+      "Confirm the SharePoint ConditionalAccessPolicy is set to AllowLimitedAccess or BlockAccess.",
+      "Confirm a user on an unmanaged device receives the expected restricted or blocked experience when accessing SharePoint."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices"
+    ],
+    "ownerHint": "SharePoint Admin / Access Policy Owner",
+    "zeroTrustPillar": "Devices",
+    "ztPrinciple": "Verify Explicitly",
+    "scoreWeight": 6
+  },
+  "SPO-005": {
+    "title": "Review SharePoint admin role membership for dedicated admin use",
+    "what": "SharePoint Administrator role membership should be reviewed to confirm that privileged administration is limited to dedicated admin identities rather than everyday user accounts.",
+    "why": "Using standard user accounts for SharePoint administration increases the risk that a compromised user account gains administrative control over the organization's entire SharePoint and OneDrive environment.",
+    "how": [
+      "Review the current members of the SharePoint Administrator role.",
+      "Identify accounts that appear to be standard user accounts with no admin suffix, no role-specific naming, or primary user account patterns.",
+      "Create or designate dedicated admin accounts for SharePoint administration that are separate from daily-use accounts.",
+      "Remove the SharePoint Administrator role from standard user accounts.",
+      "Ensure the dedicated admin accounts require phishing-resistant MFA and are covered by a privileged access Conditional Access policy."
+    ],
+    "validate": [
+      "Confirm all SharePoint Administrator role members are dedicated admin accounts rather than standard user accounts.",
+      "Confirm those accounts are governed by strong authentication and privileged access policies."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/sharepoint-admin-role"
+    ],
+    "ownerHint": "SharePoint Admin / Privileged Access Owner",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 7,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm current SharePoint Administrator role membership and whether each member is a dedicated admin identity governed by privileged access controls."
+    ],
+    "evidenceStrength": "Heuristic review",
+    "reviewTriggers": [
+      "Naming conventions such as admin suffixes or service-account patterns can support review, but they do not by themselves prove an account is appropriately dedicated."
+    ],
+    "coverageImpact": "This finding is review-based until role membership is validated against the organization's privileged identity standards.",
+    "deliveryBlocking": false
+  },
+  "SPO-006": {
+    "title": "Block download of infected files from SharePoint",
+    "what": "SharePoint Online is not configured to block users from downloading files that have been detected as infected by the tenant's malware scanning.",
+    "why": "Allowing download of infected files after detection gives malware a path to endpoint systems even when SharePoint's scanning correctly identifies the threat.",
+    "how": [
+      "Connect to SharePoint Online PowerShell and run Set-SPOTenant -DisallowInfectedFileDownload $true.",
+      "Confirm the setting by running Get-SPOTenant | Select-Object DisallowInfectedFileDownload.",
+      "Communicate to users that infected files will show a blocked download message and route them to the IT security team for review."
+    ],
+    "validate": [
+      "Confirm DisallowInfectedFileDownload is set to True.",
+      "Confirm that a test file flagged by malware scanning cannot be downloaded by a standard user."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/safeguarding-your-data"
+    ],
+    "ownerHint": "SharePoint Admin",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "SPO-007": {
+    "title": "Verify versioning is enabled on document libraries",
+    "what": "SharePoint Online document library versioning could not be confirmed at the tenant level and requires manual validation to ensure ransomware recovery capability exists.",
+    "why": "Without versioning enabled, a ransomware attack that encrypts or deletes files in SharePoint has no recovery path beyond backup, leaving recovery time dependent on backup infrastructure rather than near-instant SharePoint restore.",
+    "how": [
+      "Review the default versioning settings for SharePoint document libraries by navigating to a representative site and then to Library Settings > Versioning settings.",
+      "Confirm that versioning is enabled and that a sufficient number of versions are retained, with at minimum 100 major versions recommended.",
+      "Enable versioning for all new libraries through SharePoint site templates or SharePoint admin PowerShell using approved site provisioning controls.",
+      "Consider enabling the Recycle Bin at both site and site collection level as a complementary recovery mechanism."
+    ],
+    "validate": [
+      "Confirm versioning is enabled on all document libraries that hold sensitive or business-critical content.",
+      "Confirm at least 100 major versions are retained per library.",
+      "Confirm the Recycle Bin is enabled at the site collection level."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoft-365/solutions/ransomware-protection-microsoft-365-sharepoint-onedrive"
+    ],
+    "ownerHint": "SharePoint Admin / Data Governance",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm document-library versioning settings across representative and high-risk SharePoint sites rather than inferring protection from tenant defaults alone."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when tenant-level APIs do not prove whether versioning is enabled consistently across libraries and sensitive sites."
+    ],
+    "coverageImpact": "This finding remains review-based until site and library evidence confirms ransomware recovery settings directly.",
+    "deliveryBlocking": false
+  },
+  "SPO-008": {
+    "title": "Enforce guest access expiry for external users",
+    "what": "External guest user access to SharePoint and OneDrive does not expire automatically, allowing guests to retain access indefinitely after a project or engagement ends.",
+    "why": "Guest accounts that persist after business justification has ended represent an unnecessary external access surface that can be exploited if the guest account itself is compromised.",
+    "how": [
+      "Navigate to SharePoint admin center > Policies > Sharing.",
+      "Under Other settings, enable guest access expiry and set it to 30 or 60 days depending on organizational policy.",
+      "Confirm the setting by running Get-SPOTenant | Select-Object ExternalUserExpirationRequired, ExternalUserExpireInDays in SharePoint Online PowerShell.",
+      "Notify existing guests that their access will now expire and implement a periodic review process to reauthorize ongoing guest access where needed."
+    ],
+    "validate": [
+      "Confirm ExternalUserExpirationRequired is set to True.",
+      "Confirm ExternalUserExpireInDays is set to a value of 60 or fewer.",
+      "Confirm existing guest accounts are flagged for review when they approach the expiry threshold."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview"
+    ],
+    "ownerHint": "SharePoint Admin / Data Governance",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5
+  },
+  "SPO-009": {
+    "title": "Restrict OneDrive external sharing level",
+    "what": "OneDrive for Business external sharing is configured at a level that may permit sharing with all external users, not limited to existing guests in the directory.",
+    "why": "Permissive OneDrive sharing enables individual users to share personal work files publicly or with any external account without oversight, making OneDrive a common data exfiltration path.",
+    "how": [
+      "Navigate to SharePoint admin center > Policies > Sharing.",
+      "In the OneDrive section, set the sharing level to Existing guests only or lower, ensuring it does not exceed the SharePoint tenant-level setting.",
+      "Save the change and communicate to users that OneDrive sharing is now restricted.",
+      "Review existing OneDrive sharing links using the sharing report in the SharePoint admin center."
+    ],
+    "validate": [
+      "Confirm ODBSharingCapability is set to ExistingExternalUserSharingOnly or Disabled.",
+      "Confirm new OneDrive sharing links require recipient sign-in and do not allow anonymous access."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off"
+    ],
+    "ownerHint": "SharePoint Admin / Data Governance",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 7
+  },
+  "SPO-010": {
+    "title": "Confirm SharePoint audit log access and retention",
+    "what": "The unified audit log does not appear to be accessible or ingesting SharePoint Online events, which limits the ability to investigate data access, sharing, and deletion events.",
+    "why": "Without SharePoint audit logs, security incidents involving unauthorized document access, mass downloads, or external sharing changes cannot be reconstructed after the fact.",
+    "how": [
+      "Enable unified audit log ingestion by connecting to Exchange Online PowerShell and running Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true if it is not already enabled.",
+      "Confirm SharePoint audit events are available by navigating to Microsoft Purview compliance portal > Audit > Search and filtering for SharePoint file access events.",
+      "Configure audit log retention in the Microsoft Purview portal based on regulatory requirements, with a minimum of 90 days recommended and one year or longer for regulated industries."
+    ],
+    "validate": [
+      "Confirm SharePoint file access and sharing events appear in the unified audit log search within 24 hours.",
+      "Confirm the audit retention period meets organizational or regulatory requirements."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/purview/audit-sharepoint"
+    ],
+    "ownerHint": "SharePoint Admin / Compliance Team",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "SPO-011": {
+    "title": "Validate sensitivity label coverage for SharePoint sites",
+    "what": "Sensitivity label coverage for SharePoint and OneDrive should be validated directly in Microsoft Purview and SharePoint before concluding that site classification and downstream protection controls are complete.",
+    "why": "Sensitivity labels can materially strengthen data protection, but reliable validation depends on Purview label publication, SharePoint enablement, and site usage context rather than a single lightweight collection path.",
+    "how": [
+      "Navigate to Microsoft Purview compliance portal > Information Protection > Labels and create sensitivity labels appropriate for the organization.",
+      "Publish the labels to the appropriate users and groups.",
+      "Enable sensitivity labels for SharePoint sites and Teams by running Set-SPOTenant -EnableAIPIntegration $true in SharePoint Online PowerShell.",
+      "Apply labels to sensitive sites and communicate the labeling policy to site owners."
+    ],
+    "validate": [
+      "Confirm at least one sensitivity label is active and published to users.",
+      "Confirm SharePoint site creation prompts users to select a label.",
+      "Confirm the highest-classification sites have the appropriate label applied."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites"
+    ],
+    "ownerHint": "Compliance Team / SharePoint Admin",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Authoritative evidence should come from Microsoft Purview label publication, SharePoint label enablement, and direct review of labeled sites rather than a lightweight inventory check alone."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Treat missing or partial label inventory as a prompt for consultant validation rather than proof that SharePoint sensitivity labeling is absent."
+    ],
+    "coverageImpact": "This finding is review-oriented and should not be treated as an automated coverage failure when the lightweight label inventory path is unavailable.",
+    "deliveryBlocking": false
+  },
+  "SPO-012": {
+    "title": "Disable custom script execution on SharePoint sites",
+    "what": "Custom script execution settings on SharePoint sites could not be confirmed automatically and require manual review to ensure users cannot run arbitrary JavaScript on sensitive sites.",
+    "why": "Custom script execution on SharePoint sites allows attackers or malicious insiders to inject scripts that harvest credentials, exfiltrate data, or create persistent access mechanisms in site pages.",
+    "how": [
+      "In SharePoint Online PowerShell, run Get-SPOSite -Limit All | Select-Object Url, DenyAddAndCustomizePages to identify sites where custom script is currently allowed.",
+      "For each site where DenyAddAndCustomizePages is Disabled, run Set-SPOSite -Identity <SiteUrl> -DenyAddAndCustomizePages Enabled.",
+      "Ensure that the tenant-level default blocks custom scripts for new sites by confirming the setting in the SharePoint admin center under Settings > Classic settings."
+    ],
+    "validate": [
+      "Confirm DenyAddAndCustomizePages is Enabled for all sites that host sensitive content.",
+      "Confirm the tenant default prevents custom scripting on new site collections."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/allow-or-prevent-custom-script"
+    ],
+    "ownerHint": "SharePoint Admin",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 3,
+    "evidenceExpectations": [
+      "Authoritative evidence should show site-level DenyAddAndCustomizePages settings for sensitive or representative site collections and confirm the tenant default for new sites."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "If site inventory is partial or incomplete, do not claim tenant-wide certainty about custom-script exposure."
+    ],
+    "coverageImpact": "This finding should reflect incomplete or review-only coverage when site-level custom-script evidence was not collected comprehensively.",
+    "deliveryBlocking": false
+  },
+  "SPO-013": {
+    "title": "Review storage quotas and site creation controls",
+    "what": "SharePoint site storage quotas and site creation permissions require manual review to confirm they align with data governance and operational control requirements.",
+    "why": "Unrestricted site creation allows users to provision new sites outside of governance processes, potentially creating unmanaged data stores that bypass classification and DLP policies.",
+    "how": [
+      "Navigate to SharePoint admin center > Settings to review whether site creation is limited to admins or allowed for all users.",
+      "If all users can create sites, consider restricting site creation to a dedicated team or routing requests through a provisioning process that applies governance templates.",
+      "Review storage quotas using Get-SPOTenant | Select-Object StorageQuota in SharePoint Online PowerShell and confirm they are appropriate for the tenant size.",
+      "Document site creation ownership and apply sensitivity label requirements to the site provisioning workflow."
+    ],
+    "validate": [
+      "Confirm site creation permissions align with the organization's data governance policy.",
+      "Confirm storage quotas are set at a level consistent with cost and data growth controls."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/sharepoint/manage-site-creation"
+    ],
+    "ownerHint": "SharePoint Admin / Data Governance",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 2,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm site-creation permissions, provisioning controls, and storage-governance settings against the organization's operating model."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when business policy and governance design determine whether site creation and storage controls are appropriate."
+    ],
+    "coverageImpact": "This entry is informational and review-oriented. It should not be interpreted as a hard control pass or failure without governance context.",
+    "deliveryBlocking": false
+  },
+  "SPO-014": {
+    "title": "Block SharePoint legacy authentication via Conditional Access",
+    "what": "SharePoint Online legacy authentication blocking could not be confirmed because it is enforced through Conditional Access rather than SharePoint configuration directly.",
+    "why": "Legacy authentication to SharePoint bypasses Conditional Access policy enforcement, meaning any policy requiring MFA or device compliance is ineffective for clients using legacy protocols.",
+    "how": [
+      "Create or confirm a Conditional Access policy that targets the Office 365 SharePoint Online cloud app and blocks access for clients using legacy authentication protocols.",
+      "Ensure the policy applies to all users with no broad exclusions.",
+      "Confirm the policy is in Enabled state and not report-only.",
+      "Work with the Exchange team to ensure consistent legacy authentication blocking across all Microsoft 365 workloads."
+    ],
+    "validate": [
+      "Confirm a Conditional Access policy in Enabled state targets SharePoint Online and blocks legacy authentication.",
+      "Confirm the policy applies to all users without broad exclusions."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/block-legacy-authentication"
+    ],
+    "ownerHint": "SharePoint Admin / Access Policy Owner",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Verify Explicitly",
+    "scoreWeight": 8,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm a Conditional Access policy in enabled state targets SharePoint Online and blocks legacy authentication without broad exclusions."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when the assessment cannot validate Conditional Access design directly from SharePoint evidence."
+    ],
+    "coverageImpact": "This is a cross-workload validation item and remains review-based until Conditional Access evidence is confirmed directly.",
+    "deliveryBlocking": false
+  },
+  "SPO-015": {
+    "title": "Confirm DLP policy coverage for SharePoint and OneDrive",
+    "what": "Data Loss Prevention policy coverage for SharePoint Online and OneDrive for Business could not be confirmed automatically because DLP configuration requires the Security and Compliance PowerShell module.",
+    "why": "Without DLP policies covering SharePoint and OneDrive, sensitive information such as financial data, personal identifiers, or health records can be shared or downloaded without detection or blocking.",
+    "how": [
+      "Connect to the Security and Compliance PowerShell module and run Get-DlpCompliancePolicy | Select-Object Name, Mode, Workload to list DLP policies and their workloads.",
+      "Confirm at least one policy in Enforce mode covers SharePoint and OneDrive workloads.",
+      "If no DLP policy covers these workloads, navigate to Microsoft Purview compliance portal > Data Loss Prevention > Policies and create or extend a policy to include SharePoint and OneDrive.",
+      "Apply appropriate sensitive information types based on the organization's data classification requirements."
+    ],
+    "validate": [
+      "Confirm at least one DLP policy in Enforce mode targets SharePoint and OneDrive workloads.",
+      "Confirm the policy covers the most sensitive information types relevant to the organization, such as payment card numbers, national IDs, or health record patterns."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp"
+    ],
+    "ownerHint": "Compliance Team / SharePoint Admin",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 7,
+    "evidenceExpectations": [
+      "Authoritative evidence should come from Security and Compliance PowerShell or Microsoft Purview and show DLP policies, enforcement mode, and workload scope for SharePoint and OneDrive."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use this remediation when the assessment did not actually collect DLP configuration and the consultant needs to validate DLP scope directly in Microsoft Purview or Security and Compliance PowerShell."
+    ],
+    "coverageImpact": "This finding is review-oriented and should not be treated as automated proof that DLP is absent or as a delivery blocker by itself.",
+    "deliveryBlocking": false
+  },
+  "TEAMS-000": {
+    "title": "Restore Microsoft Teams data collection",
+    "what": "The Teams engine could not collect data because the MicrosoftTeams PowerShell module was not connected or the required cmdlets were unavailable.",
+    "why": "Without Teams module data, all Teams security findings are skipped, collaboration-security coverage is incomplete, and the posture score may be withheld for client delivery.",
+    "how": [
+      "Confirm the MicrosoftTeams PowerShell module is installed by running Install-Module MicrosoftTeams if needed.",
+      "Confirm the account used for the assessment has the Teams Administrator or Global Reader role assigned.",
+      "Run Connect-MicrosoftTeams -TenantId <TenantId> and confirm the connection succeeds before rerunning the assessment.",
+      "Do not present the Teams section as complete until the rerun succeeds and Teams coverage is restored."
+    ],
+    "validate": [
+      "Confirm the Teams engine completes without errors on the next run.",
+      "Confirm Teams findings appear in the report.",
+      "Confirm the run no longer shows Teams as a coverage failure or score-withholding cause."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/teams-powershell-overview"
+    ],
+    "ownerHint": "Teams Admin / Assessment Operator",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 0,
+    "evidenceExpectations": [
+      "Successful rerun evidence should show the Microsoft Teams collector connected, executed the required cmdlets, and produced Teams findings without a TEAMS-000 coverage record."
+    ],
+    "evidenceStrength": "Assessment integrity",
+    "reviewTriggers": [
+      "Use this remediation when Teams collection failed because of module connectivity, authentication, or runtime cmdlet availability."
+    ],
+    "coverageImpact": "This is a workload coverage failure, not a tenant control conclusion. It can make the Teams section non-deliverable until the evidence path is repaired and rerun.",
+    "deliveryBlocking": true
+  },
+  "TEAMS-001": {
+    "title": "Restrict or scope Teams external access (federation)",
+    "what": "Teams external access (federation) is configured to allow communication with all external Teams and Skype for Business domains without restriction.",
+    "why": "Open federation allows any Teams user from any external organization to initiate chats and calls with internal users, creating an uncontrolled external communication path that bypasses procurement and partnership governance.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > External access.",
+      "Change the setting from Allow all external domains to Allow only specific external domains and add only the domains the organization has authorized.",
+      "Alternatively, use Block specific domains to deny known problematic domains while keeping general federation open, though the allowlist model is stronger.",
+      "Remove Skype consumer access unless there is a documented business need.",
+      "Apply the change and communicate the updated policy to users and business stakeholders."
+    ],
+    "validate": [
+      "Confirm AllowFederatedUsers is False or the AllowedDomains list is non-empty and restricted to approved organizations.",
+      "Confirm users cannot initiate Teams chats with users from unauthorized external domains."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/manage-external-access"
+    ],
+    "ownerHint": "Teams Admin / Security Operations",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 8
+  },
+  "TEAMS-002": {
+    "title": "Review and scope Teams guest access controls",
+    "what": "Teams guest access is enabled and the guest access configuration requires review to confirm guest capabilities are appropriately scoped.",
+    "why": "Unreviewed guest access in Teams allows external users to participate in channels, access files, and view meeting content, and without deliberate scoping, guest access can exceed what the business relationship requires.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Guest access.",
+      "Review all guest capability settings for calling, meeting, and messaging.",
+      "Disable capabilities that guests do not need for their collaboration purpose.",
+      "Require all guest additions to go through an approval process aligned with periodic guest access reviews.",
+      "Document the guest access policy and communicate it to team owners."
+    ],
+    "validate": [
+      "Confirm guest access settings are deliberately configured rather than left at defaults.",
+      "Confirm a process exists to periodically review and remove guests who no longer need access."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/guest-access"
+    ],
+    "ownerHint": "Teams Admin / Data Governance",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 7,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm whether guest access is enabled and document which guest capabilities are intentionally allowed for the tenant."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Guest access can be legitimate, so use review rather than automatic failure when the tenant intentionally supports external collaboration with governance controls."
+    ],
+    "coverageImpact": "This finding is review-based by design and should not be treated as a hard control failure without business-context validation.",
+    "deliveryBlocking": false
+  },
+  "TEAMS-003": {
+    "title": "Disable anonymous join for Teams meetings",
+    "what": "Teams meetings are configured to allow anonymous users, those without a Microsoft 365 account, to join meetings without signing in.",
+    "why": "Anonymous meeting join allows anyone with a meeting link to attend without authentication, making it impossible to verify who is in a meeting and increasing the risk of meeting bombing or unauthorized information disclosure.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Meetings > Meeting policies.",
+      "Open the Global org-wide default policy.",
+      "Set Allow anonymous users to join a meeting to Off.",
+      "Communicate to users that external attendees who are not authenticated will need to use a guest account or request access from the organizer.",
+      "Review all custom meeting policies and disable anonymous join in each one."
+    ],
+    "validate": [
+      "Confirm AllowAnonymousUsersToJoinMeeting is set to False in the Global meeting policy.",
+      "Confirm anonymous users are prompted to sign in or wait in the lobby rather than joining directly."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/meeting-settings-in-teams"
+    ],
+    "ownerHint": "Teams Admin",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Verify Explicitly",
+    "scoreWeight": 8
+  },
+  "TEAMS-004": {
+    "title": "Enable the meeting lobby for external and guest users",
+    "what": "The Teams meeting admission setting allows all users including external and guest attendees to bypass the lobby and join meetings directly.",
+    "why": "Without a lobby, external participants join meetings automatically without the organizer reviewing their identity, making it trivial for unauthorized attendees to gain access to sensitive discussions.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Meetings > Meeting policies.",
+      "Open the Global policy.",
+      "Set Automatically admit people to People in my organization and invited guests or Organizer only.",
+      "Do not select Everyone.",
+      "Train meeting organizers that they can manage lobby admission for individual meetings in meeting options when broader access is legitimately needed."
+    ],
+    "validate": [
+      "Confirm AutoAdmittedUsers is set to EveryoneInCompanyExcludingGuests, OrganizerOnly, or InvitedUsers.",
+      "Confirm external users attempting to join meetings without an explicit invite land in the lobby rather than joining directly."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/who-can-bypass-meeting-lobby"
+    ],
+    "ownerHint": "Teams Admin",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Verify Explicitly",
+    "scoreWeight": 8
+  },
+  "TEAMS-005": {
+    "title": "Restrict who can present in Teams meetings",
+    "what": "The default meeting policy allows all participants including external and guest attendees to present in meetings without being explicitly promoted by the organizer.",
+    "why": "Allowing all participants to present by default means any meeting attendee can share their screen or take control of a meeting, increasing the risk of social engineering or unauthorized content presentation.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Meetings > Meeting policies.",
+      "Open the Global policy.",
+      "Set Who can present to Organizer and co-organizers only or Specific people.",
+      "Communicate to meeting organizers that they can grant presenter rights to additional attendees in meeting options when needed.",
+      "Apply the same setting to custom meeting policies."
+    ],
+    "validate": [
+      "Confirm DesignatedPresenterRoleMode is set to OrganizerOnly or OrganizerOnlyUserOverride.",
+      "Confirm standard attendees in meetings cannot share their screen without being explicitly promoted."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/meeting-policies-content-sharing"
+    ],
+    "ownerHint": "Teams Admin",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5
+  },
+  "TEAMS-006": {
+    "title": "Review Teams meeting recording permissions and storage",
+    "what": "Teams meeting recording settings require manual review to confirm recordings are stored in the expected location and that recording permissions are scoped appropriately.",
+    "why": "Unreviewed recording settings may allow all participants to record meetings, store recordings outside the organization's Microsoft 365 tenant, or retain recordings indefinitely without a governance policy.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Meetings > Meeting policies.",
+      "Review the AllowCloudRecording and AllowRecordingStorageOutsideRegion settings in the Global policy.",
+      "Disable AllowRecordingStorageOutsideRegion unless there is a documented regulatory or operational need to store recordings in another region.",
+      "Confirm that meeting recordings are stored in OneDrive or SharePoint and that a retention policy is applied to the recording storage location.",
+      "Document who is permitted to initiate recordings for each user group."
+    ],
+    "validate": [
+      "Confirm AllowRecordingStorageOutsideRegion is set to False unless a documented exception exists.",
+      "Confirm a retention policy governs the storage location of meeting recordings.",
+      "Confirm recording permissions are aligned with the organization's communication and data retention policies."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/meeting-policies-recording-and-transcription"
+    ],
+    "ownerHint": "Teams Admin / Compliance Team",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm recording policy settings, storage location, and the organization's retention and residency decisions for meeting recordings."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when the settings are directly collected but acceptable values depend on business, legal, privacy, or data-residency requirements."
+    ],
+    "coverageImpact": "This finding remains review-based even with direct policy evidence because interpretation depends on tenant-specific governance requirements.",
+    "deliveryBlocking": false
+  },
+  "TEAMS-007": {
+    "title": "Adopt an allowlist model for third-party Teams apps",
+    "what": "The Teams app permission policy is configured to allow all apps from the Microsoft app catalog and third-party publishers without an explicit allowlist.",
+    "why": "Allowing all third-party apps without review means users can install applications that access Teams data, messages, and files without security or compliance assessment.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Teams apps > Permission policies.",
+      "Open the Global policy.",
+      "Change the Third-party apps setting from Allow all apps to Allow specific apps and block all others.",
+      "Add only approved third-party apps to the allowlist after completing a security review of each application.",
+      "Communicate to users that app installation requests should go through the IT approval process."
+    ],
+    "validate": [
+      "Confirm the Global app permission policy uses an allowlist model for third-party apps, with DefaultCatalogAppsType equivalent set to AllowedAppList.",
+      "Confirm no unapproved third-party apps are installable by users without admin approval."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/teams-app-permission-policies"
+    ],
+    "ownerHint": "Teams Admin / Security Operations",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 6
+  },
+  "TEAMS-008": {
+    "title": "Disable custom app sideloading in Teams",
+    "what": "The Global app setup policy allows users to sideload custom applications directly into Teams without going through the organizational app catalog or admin approval.",
+    "why": "Sideloading allows any user to install an unreviewed application that can access Teams conversations, files, and user identity information, creating a significant uncontrolled application governance gap.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Teams apps > Setup policies.",
+      "Open the Global policy.",
+      "Set Allow uploading custom apps to Off.",
+      "Communicate to developers that custom applications must go through the organizational Teams app store process.",
+      "Define a formal submission and review path for internally developed apps."
+    ],
+    "validate": [
+      "Confirm AllowSideLoading is set to False in the Global app setup policy.",
+      "Confirm standard users cannot upload custom app packages in the Teams client."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings"
+    ],
+    "ownerHint": "Teams Admin",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 3
+  },
+  "TEAMS-009": {
+    "title": "Review Teams bots and connector permissions",
+    "what": "Teams bots and connectors are enabled and require manual review to confirm all active bots and connectors are authorized, current, and limited to the minimum required permissions.",
+    "why": "Bots and connectors in Teams channels have access to message content and can post on behalf of integrated systems, making unreviewed or stale integrations a potential data leakage or account manipulation risk.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Teams apps > Manage apps and filter for bots.",
+      "Review each active bot for a named owner, documented business purpose, and current approval status.",
+      "In the Teams client, navigate to each channel and review configured connectors.",
+      "Remove bots and connectors that are no longer in active use or that lack a current owner.",
+      "Ensure remaining bots and connectors operate with the minimum required channel and data permissions."
+    ],
+    "validate": [
+      "Confirm all active bots have a named owner and documented approval record.",
+      "Confirm no bots or connectors that are unused or orphaned remain active in any channel."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/manage-apps"
+    ],
+    "ownerHint": "Teams Admin / Application Owners",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm whether bots and connectors are enabled and identify active integrations, owners, and approved business purpose."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Enabled bots and connectors should be reviewed against approved integrations rather than treated as automatically insecure."
+    ],
+    "coverageImpact": "This finding is review-oriented unless the tenant intentionally blocks bots and connectors completely.",
+    "deliveryBlocking": false
+  },
+  "TEAMS-010": {
+    "title": "Disable Skype consumer interoperability",
+    "what": "Teams is configured to allow communication with Skype consumer accounts, enabling external Skype users to initiate chats with internal Teams users.",
+    "why": "Skype consumer interop creates an unauthenticated external communication path where the identity of the Skype user cannot be verified to the same standard as a Teams federated user.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > External access.",
+      "Set the Allow users in my organization to communicate with Skype users toggle to Off.",
+      "Confirm there is no documented business need for Skype consumer communication before disabling.",
+      "Communicate the change to users who may rely on Skype for communication with specific external contacts and provide an alternative."
+    ],
+    "validate": [
+      "Confirm AllowPublicUsers is set to False.",
+      "Confirm internal users cannot initiate chats with Skype consumer accounts after the change."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/manage-external-access"
+    ],
+    "ownerHint": "Teams Admin",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5
+  },
+  "TEAMS-011": {
+    "title": "Review external participant recording and control settings",
+    "what": "Teams meeting settings for external participant recording consent and remote control require manual review to confirm they align with the organization's data governance and privacy requirements.",
+    "why": "Meeting settings that allow external participants to request or take control of shared screens, or that do not enforce recording consent, can result in unauthorized data capture or remote access to presenter desktops.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Meetings > Meeting policies.",
+      "Review the AllowExternalParticipantGiveRequestControl setting in the Global policy and disable it if external participants should not be able to request remote control.",
+      "Review whether transcription and recording consent notices are enabled.",
+      "Communicate the policy to meeting organizers so they understand what external attendees can and cannot do during meetings."
+    ],
+    "validate": [
+      "Confirm AllowExternalParticipantGiveRequestControl is configured to an intentional value and not left at default without review.",
+      "Confirm the setting aligns with the organization's data governance and remote access policy."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/meeting-policies-content-sharing"
+    ],
+    "ownerHint": "Teams Admin / Compliance Team",
+    "zeroTrustPillar": "Data",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm remote-control and recording-consent settings in the meeting policy and validate them against privacy and governance requirements."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when the control settings are directly visible but their acceptable state depends on meeting governance, privacy, or regulated-workload context."
+    ],
+    "coverageImpact": "This entry remains review-based because business and compliance context determine whether the collected settings are acceptable.",
+    "deliveryBlocking": false
+  },
+  "TEAMS-012": {
+    "title": "Review channel email integration settings",
+    "what": "Teams channel email integration allows external senders to post messages into Teams channels by emailing a channel address, creating an inbound email-to-Teams communication path that bypasses normal channel membership controls.",
+    "why": "Channel email integration can be used to inject content into Teams channels from any email address that knows the channel address, bypassing the expected identity and access controls of the Teams environment.",
+    "how": [
+      "Navigate to Microsoft Teams admin center > Teams settings.",
+      "Review the Email integration setting.",
+      "If channel email addresses are not actively used by business processes, disable the setting.",
+      "If the setting must remain enabled, communicate to team owners that channel email addresses should be treated as sensitive and not shared publicly.",
+      "Rotate or disable email addresses for channels that no longer require email integration."
+    ],
+    "validate": [
+      "Confirm the channel email integration setting matches the organization's collaboration policy.",
+      "Confirm team owners are aware of the security implications of exposing channel email addresses externally."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoftteams/enable-features-office-365"
+    ],
+    "ownerHint": "Teams Admin",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 3,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm whether channel email integration is enabled and whether channel email addresses are governed, rotated, or disabled where not needed."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "If channel-policy evidence is incomplete, do not claim tenant-wide certainty about channel email exposure."
+    ],
+    "coverageImpact": "This finding is review-oriented and should remain a consultant validation item rather than an automated coverage failure when channel-policy evidence is unavailable.",
+    "deliveryBlocking": false
+  },
+  "DEF-001": {
+    "title": "Apply Standard or Strict preset security policies",
+    "what": "No preset security policies (Standard or Strict protection) are applied in Defender for Office 365, meaning the tenant relies entirely on manually configured individual policies that may have gaps or weaker settings than the Microsoft-recommended baseline.",
+    "why": "Preset security policies apply Microsoft's current best-practice protection settings across anti-phishing, anti-spam, Safe Links, and Safe Attachments simultaneously, and they are kept current by Microsoft as the threat landscape evolves.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Email and Collaboration > Policies and Rules > Threat Policies > Preset security policies.",
+      "Apply the Standard protection preset to all users as a baseline.",
+      "For high-value accounts such as executives and global admins, consider applying the Strict protection preset as an additional layer.",
+      "Confirm that the preset policies are in Active state.",
+      "Review any existing custom policies to ensure they do not conflict with or override the preset protections in a way that reduces effectiveness."
+    ],
+    "validate": [
+      "Confirm at least one preset security policy (Standard or Strict) is in Active state.",
+      "Confirm the policy applies to the full internal user population."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 8
+  },
+  "DEF-002": {
+    "title": "Enable Zero-Hour Auto Purge for malware and phishing",
+    "what": "Zero-Hour Auto Purge (ZAP) is disabled on the Default anti-spam policy, meaning messages that are retroactively identified as malware or phishing after delivery remain in user mailboxes without remediation.",
+    "why": "Without ZAP, messages that pass initial filtering but are later identified as threats stay in inboxes until a user opens them or an admin manually removes them, extending the window of exposure after a detection event.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Anti-spam.",
+      "Open the Default inbound spam filter policy.",
+      "Confirm that Zero-hour auto purge is enabled for malware, phishing, and spam messages.",
+      "In Exchange Online PowerShell, confirm the ZeroHourAutoSpam property is not set to Disable using Get-HostedContentFilterPolicy -Identity Default | Select-Object ZeroHourAutoSpam.",
+      "Enable ZAP for all three message types if disabled."
+    ],
+    "validate": [
+      "Confirm ZeroHourAutoSpam is not set to Disable on the Default policy.",
+      "Confirm ZAP is enabled for malware, phishing, and spam in the Defender portal."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/zero-hour-auto-purge"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 8
+  },
+  "DEF-003": {
+    "title": "Enable Safe Documents for Office client verification",
+    "what": "Safe Documents is not enabled, so files opened in Protected View by Office clients are not sent to Microsoft Defender for Office 365 for cloud-based detonation before the user is allowed to exit Protected View.",
+    "why": "Without Safe Documents, a user who clicks Enable Editing on a malicious document exits Protected View without the file being verified against cloud threat intelligence, allowing macro or exploit-based payloads to execute.",
+    "how": [
+      "Connect to Exchange Online PowerShell and run Set-AtpPolicyForO365 -EnableSafeDocs $true.",
+      "Also set -AllowSafeDocsOpen $false to prevent users from bypassing Safe Documents when verification is still in progress.",
+      "Confirm the setting by running Get-AtpPolicyForO365 | Select-Object EnableSafeDocs, AllowSafeDocsOpen.",
+      "Confirm the tenant has Microsoft 365 E5 or Microsoft 365 E5 Security licensing."
+    ],
+    "validate": [
+      "Confirm EnableSafeDocs is set to True.",
+      "Confirm AllowSafeDocsOpen is set to False so users cannot bypass the verification step."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/safe-documents-in-microsoft-365-e5"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Applications",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "DEF-004": {
+    "title": "Enable mailbox intelligence impersonation protection",
+    "what": "No anti-phishing policy has mailbox intelligence or mailbox intelligence-based impersonation protection enabled, meaning the machine learning model that learns individual user communication patterns is not being used to detect impersonation attempts.",
+    "why": "Mailbox intelligence impersonation protection is one of the most effective layers in Defender for Office 365 because it detects impersonation based on actual sender-recipient relationship patterns rather than just domain or display name matching.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Anti-phishing.",
+      "Edit the Default policy or relevant custom policies.",
+      "Enable Mailbox intelligence and Enable mailbox intelligence for impersonation protection.",
+      "Set the action for mailbox intelligence-detected impersonation to Move to Junk or Quarantine.",
+      "Apply the same settings across all active anti-phishing policies, not just the Default."
+    ],
+    "validate": [
+      "Confirm at least one enabled anti-phishing policy has EnableMailboxIntelligence and EnableMailboxIntelligenceProtection both set to True.",
+      "Confirm the action for mailbox intelligence-detected impersonation is set to a protective value."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "DEF-005": {
+    "title": "Review and act on Microsoft Secure Score recommendations",
+    "what": "The tenant's Microsoft Secure Score has unaddressed high-weight control recommendations, indicating that Defender-related protections are not fully implemented.",
+    "why": "Secure Score control profiles represent actionable improvements that Microsoft has assessed as meaningful risk reductions, and unaddressed high-weight items represent the largest gaps between current and achievable protection posture.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Secure Score.",
+      "Filter the Improvement actions list by Category and sort by Points available descending.",
+      "For each high-weight control in NotImplemented status, review the recommended action and assign an owner for remediation.",
+      "Prioritize improvements that have high point value and low implementation effort.",
+      "Set a review cadence for the Secure Score dashboard to track progress and identify regression."
+    ],
+    "validate": [
+      "Confirm the number of unaddressed Improvement actions with five or more points is reduced on the next assessment.",
+      "Confirm high-priority Secure Score items have a named owner and a remediation target date."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score"
+    ],
+    "ownerHint": "Security Operations / Exchange Admin",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Evidence should come from Microsoft Secure Score improvement actions and be treated as a prioritized recommendation set rather than direct proof of a specific workload misconfiguration."
+    ],
+    "evidenceStrength": "Recommendation proxy",
+    "reviewTriggers": [
+      "Use this entry to prioritize review and remediation workstreams when Secure Score recommendations indicate gaps, not as a direct substitute for workload configuration evidence."
+    ],
+    "coverageImpact": "This remediation supports proxy-based prioritization and should not override direct workload evidence or runtime scoring truth.",
+    "deliveryBlocking": false
+  },
+  "DEF-006": {
+    "title": "Configure priority account protection for high-value users",
+    "what": "Priority account protection for executives, global admins, and other high-value users has not been confirmed as configured in Defender for Office 365.",
+    "why": "High-value accounts are disproportionately targeted by sophisticated threat actors, and priority account protection applies enhanced monitoring, tighter filtering thresholds, and differentiated alerting to those accounts beyond what standard policies deliver.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Settings > Email and Collaboration > Priority account protection.",
+      "Enable priority account protection at the tenant level.",
+      "Add executives, global administrators, finance leadership, and other high-value accounts to the priority accounts list.",
+      "Confirm that anti-phishing and Safe Links policies apply Strict-equivalent protection to these accounts.",
+      "Review alert policies for priority accounts under Defender portal > Alerts to ensure targeted attack notifications are enabled."
+    ],
+    "validate": [
+      "Confirm priority account protection is enabled in the Defender portal settings.",
+      "Confirm all global administrators and executive accounts are tagged as priority accounts.",
+      "Confirm a dedicated alert policy notifies the security team when priority accounts are targeted."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/priority-accounts-turn-on-priority-account-protection"
+    ],
+    "ownerHint": "Security Operations / Exchange Admin",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm that high-value users are explicitly tagged as priority accounts in Defender for Office 365 and governed by matching alerting and protection policies."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when the current assessment path cannot validate priority account protection directly through collected evidence."
+    ],
+    "coverageImpact": "This finding remains review-based until the Defender portal configuration is confirmed directly.",
+    "deliveryBlocking": false
+  },
+  "DEF-007": {
+    "title": "Enable Dynamic Delivery or Block action for Safe Attachments",
+    "what": "One or more enabled Safe Attachments policies are set to Allow or Off, meaning attachments are not detonated in a sandbox before delivery and the policy provides no protective action.",
+    "why": "A Safe Attachments policy set to Allow or Off scans attachments for metadata only and takes no blocking action, making it functionally equivalent to having no Safe Attachments protection despite the policy appearing to be active.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Safe Attachments.",
+      "For each enabled policy, change the Safe Attachments unknown malware response from Allow to Dynamic Delivery or Block.",
+      "Use Dynamic Delivery where possible so the message body is delivered while the attachment is held for detonation.",
+      "Set the action for detected malware to Quarantine.",
+      "Apply the Redirect option to send detected attachments to a security mailbox for further analysis."
+    ],
+    "validate": [
+      "Confirm no enabled Safe Attachments policy has Action set to Allow or is in Off mode.",
+      "Confirm the action for detected malware is set to Block or Dynamic Delivery with Quarantine for malware."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-policies-configure"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "DEF-008": {
+    "title": "Enable URL click tracking in Safe Links policies",
+    "what": "No enabled Safe Links policy has click tracking enabled, meaning Safe Links rewrites URLs but does not record when users click them, leaving no telemetry for post-delivery threat investigation.",
+    "why": "Without click tracking, it is impossible to determine whether users clicked a malicious URL after it was delivered, making incident response and scope assessment dependent on endpoint telemetry alone rather than the definitive record of email click events.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Policies and Rules > Threat Policies > Safe Links.",
+      "Open each enabled Safe Links policy.",
+      "Enable Track user clicks.",
+      "Ensure Do not track when users click safe links is set to Off and users cannot click through to the original URL.",
+      "Apply these settings to all active policies."
+    ],
+    "validate": [
+      "Confirm all enabled Safe Links policies have TrackClicks set to True.",
+      "Confirm user click events for rewritten URLs are visible in the Threat protection status report under Email and Collaboration reports."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/safe-links-policies-configure"
+    ],
+    "ownerHint": "Exchange Admin / Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5
+  },
+  "DEF-009": {
+    "title": "Address unimplemented high-weight Secure Score controls",
+    "what": "More than five Secure Score control profiles with a maximum score of five or more points are in NotImplemented status, indicating a concentration of unaddressed protection gaps across the Microsoft 365 environment.",
+    "why": "Multiple unaddressed high-weight Secure Score controls represent a compounding risk posture deficit, and together they indicate the protection baseline is significantly below achievable coverage.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Secure Score > Improvement actions.",
+      "Filter for Status = Not implemented and sort by Max score descending.",
+      "For each control with five or more points, review the recommended action and assign a named owner.",
+      "Group related controls by category and create a remediation workstream for each group.",
+      "Set a target completion timeline aligned to the organization's risk tolerance and track progress using the Secure Score history chart."
+    ],
+    "validate": [
+      "Confirm the count of NotImplemented controls with five or more points is reduced on the next assessment run.",
+      "Confirm each high-weight control has a named owner and a documented remediation plan or accepted risk decision."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score-improvement-actions"
+    ],
+    "ownerHint": "Security Operations",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 5,
+    "evidenceExpectations": [
+      "Evidence should come from Secure Score control-profile recommendations and be used as a prioritized improvement queue rather than definitive proof of a specific control failure."
+    ],
+    "evidenceStrength": "Recommendation proxy",
+    "reviewTriggers": [
+      "Use this remediation when control-profile data indicates high-value unimplemented items, but direct workload configuration evidence has not yet been collected for each recommendation."
+    ],
+    "coverageImpact": "This entry supports proxy-based prioritization and should remain review-oriented unless direct workload evidence independently confirms the underlying misconfiguration.",
+    "deliveryBlocking": false
+  },
+  "DEF-010": {
+    "title": "Enable and review Attack Simulation Training",
+    "what": "Attack Simulation Training status could not be confirmed automatically and requires manual verification in the Microsoft Defender portal.",
+    "why": "Without regular phishing simulation campaigns, users do not receive realistic practice identifying social engineering attacks, and the organization lacks measurable data on phishing susceptibility across departments.",
+    "how": [
+      "Navigate to Microsoft Defender portal > Email and Collaboration > Attack simulation training.",
+      "Confirm that the Attack simulation training feature is accessible and that the tenant has the required Defender for Office 365 Plan 2 or Microsoft 365 E5 licensing.",
+      "Create a simulation campaign using one of the provided phishing technique templates.",
+      "Review the simulation report after completion to identify users who clicked links or entered credentials.",
+      "Enroll high-risk users in targeted training modules and schedule recurring simulations at least quarterly."
+    ],
+    "validate": [
+      "Confirm Attack Simulation Training is accessible and at least one simulation campaign has been completed or is scheduled.",
+      "Confirm users who failed the simulation are enrolled in remedial training."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-get-started"
+    ],
+    "ownerHint": "Security Operations / Exchange Admin",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 3,
+    "evidenceExpectations": [
+      "Authoritative evidence should confirm Attack Simulation Training is enabled, accessible with the required license, and actively used through scheduled or completed campaigns."
+    ],
+    "evidenceStrength": "Manual review",
+    "reviewTriggers": [
+      "Use manual review when the current assessment path cannot validate Attack Simulation Training through collected API evidence."
+    ],
+    "coverageImpact": "This finding is review-based and should not be interpreted as confirmation that the capability is absent unless the Defender portal is checked directly.",
+    "deliveryBlocking": false
+  },
+  "EXO-021": {
+    "title": "Publish a DMARC record for the primary domain",
+    "what": "The primary email domain does not publish a DMARC record or the record could not be validated from DNS.",
+    "why": "Without DMARC, receiving systems have less guidance on how to handle spoofed messages that abuse your domain. SPF and DKIM without DMARC still leave anti-spoofing posture incomplete.",
+    "how": [
+      "Publish a TXT record at _dmarc.<primary-domain> with v=DMARC1 and an explicit policy.",
+      "Start with p=none only if the domain still needs monitoring, then move to quarantine or reject when mail streams are understood.",
+      "Align SPF and DKIM for all legitimate sending services before enforcing stronger DMARC policy.",
+      "Configure aggregate reporting to a monitored mailbox or reporting service.",
+      "Re-run the assessment after DNS propagation completes."
+    ],
+    "validate": [
+      "Confirm a TXT record exists at _dmarc.<primary-domain> and contains v=DMARC1.",
+      "Confirm the published policy aligns with the organization's sender inventory and enforcement target."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/email-authentication-dmarc-configure?view=o365-worldwide"
+    ],
+    "ownerHint": "Exchange Admin / DNS Administrator",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Assume Breach",
+    "scoreWeight": 7
+  },
+  "EXO-022": {
+    "title": "Disable authenticated SMTP unless it is explicitly required",
+    "what": "Organization-wide authenticated SMTP appears to remain enabled.",
+    "why": "Authenticated SMTP is a frequent legacy abuse path for password spray, mailbox compromise, and low-friction exfiltration. Leaving it enabled broadly creates unnecessary protocol surface.",
+    "how": [
+      "Review whether business applications still require authenticated SMTP.",
+      "Disable organization-wide SMTP AUTH in Exchange Online when it is not required.",
+      "If exceptions are necessary, scope them narrowly to specific mailboxes or applications with documented business justification.",
+      "Pair any remaining exceptions with strong credentials, MFA-resistant app design where possible, and monitoring.",
+      "Re-run the assessment after the tenant setting changes."
+    ],
+    "validate": [
+      "Confirm SmtpClientAuthenticationDisabled is true at the organization level or exceptions are explicitly documented and limited.",
+      "Confirm legacy application owners have migrated away from SMTP AUTH where possible."
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/Exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission"
+    ],
+    "ownerHint": "Exchange Admin / Messaging Engineering",
+    "zeroTrustPillar": "Network",
+    "ztPrinciple": "Use Least Privilege",
+    "scoreWeight": 7
+  },
+  "$notes": "Production remediation library for Microsoft 365 assessment findings. Content is action-oriented, engine-agnostic, and mapped to Zero Trust metadata across Exchange Online, SharePoint Online, Teams, and Defender for Office 365."
+}
+
+

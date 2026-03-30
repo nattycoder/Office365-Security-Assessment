@@ -1,0 +1,5 @@
+﻿"WarningType","Message"
+"Run Warning","Coverage incomplete: 1 findings were marked with incomplete evidence or collection gaps."
+"Run Warning","Manual review required: score interpretation limited for impacted domains: Identity."
+"Run Warning","Coverage-only findings present: 1."
+"Run Warning","Manual-review-heavy pillars: Identity."

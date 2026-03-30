@@ -1,0 +1,1117 @@
+﻿{
+    "SchemaVersion":  4,
+    "AssessmentBuildVersion":  "2026.03.26.1",
+    "Preflight":  [
+                      0,
+                      1,
+                      2,
+                      3,
+                      {
+                          "TimestampUtc":  "2026-03-30T08:08:02.9332439Z",
+                          "Runtime":  {
+                                          "EngineName":  "Windows PowerShell 5.1.26100.7462 (Desktop)",
+                                          "PowerShellVersion":  "5.1.26100.7462",
+                                          "Supported":  true,
+                                          "PowerShellPath":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+                                      },
+                          "ModuleDiagnostics":  [
+                                                    {
+                                                        "ModuleName":  "Microsoft.Graph.Authentication",
+                                                        "Workload":  "Graph",
+                                                        "Required":  true,
+                                                        "Status":  "Missing",
+                                                        "Available":  false,
+                                                        "InstalledVersions":  [
+
+                                                                              ],
+                                                        "SelectedVersion":  "",
+                                                        "SelectedPath":  "",
+                                                        "SelectedModuleBase":  "",
+                                                        "MultipleVersionsDetected":  false,
+                                                        "Warnings":  [
+
+                                                                     ]
+                                                    },
+                                                    {
+                                                        "ModuleName":  "ExchangeOnlineManagement",
+                                                        "Workload":  "Exchange Online",
+                                                        "Required":  true,
+                                                        "Status":  "Missing",
+                                                        "Available":  false,
+                                                        "InstalledVersions":  [
+
+                                                                              ],
+                                                        "SelectedVersion":  "",
+                                                        "SelectedPath":  "",
+                                                        "SelectedModuleBase":  "",
+                                                        "MultipleVersionsDetected":  false,
+                                                        "Warnings":  [
+
+                                                                     ]
+                                                    },
+                                                    {
+                                                        "ModuleName":  "Microsoft.Online.SharePoint.PowerShell",
+                                                        "Workload":  "SharePoint Online",
+                                                        "Required":  true,
+                                                        "Status":  "Missing",
+                                                        "Available":  false,
+                                                        "InstalledVersions":  [
+
+                                                                              ],
+                                                        "SelectedVersion":  "",
+                                                        "SelectedPath":  "",
+                                                        "SelectedModuleBase":  "",
+                                                        "MultipleVersionsDetected":  false,
+                                                        "Warnings":  [
+
+                                                                     ]
+                                                    },
+                                                    {
+                                                        "ModuleName":  "MicrosoftTeams",
+                                                        "Workload":  "Microsoft Teams",
+                                                        "Required":  true,
+                                                        "Status":  "Missing",
+                                                        "Available":  false,
+                                                        "InstalledVersions":  [
+
+                                                                              ],
+                                                        "SelectedVersion":  "",
+                                                        "SelectedPath":  "",
+                                                        "SelectedModuleBase":  "",
+                                                        "MultipleVersionsDetected":  false,
+                                                        "Warnings":  [
+
+                                                                     ]
+                                                    }
+                                                ],
+                          "ConflictRisks":  [
+
+                                            ],
+                          "BlockingIssues":  [
+                                                 "Required module [Microsoft.Graph.Authentication] for workload [Graph] is not installed.",
+                                                 "Required module [ExchangeOnlineManagement] for workload [Exchange Online] is not installed.",
+                                                 "Required module [Microsoft.Online.SharePoint.PowerShell] for workload [SharePoint Online] is not installed.",
+                                                 "Required module [MicrosoftTeams] for workload [Microsoft Teams] is not installed."
+                                             ],
+                          "HasBlockingIssues":  true,
+                          "SelectedModulePaths":  {
+                                                      "Graph":  "",
+                                                      "ExchangeOnline":  "",
+                                                      "SharePointOnline":  "",
+                                                      "MicrosoftTeams":  ""
+                                                  }
+                      }
+                  ],
+    "ChildProcessArtifacts":  {
+
+                              },
+    "RunManifest":  {
+                        "SchemaVersion":  1,
+                        "AssessmentBuildVersion":  "2026.03.26.1",
+                        "GeneratedAtUtc":  "2026-03-30T08:08:02.9478379Z",
+                        "ExecutionMode":  "Strict",
+                        "RunStatus":  "FailedExecution",
+                        "DeliverableReady":  false,
+                        "ScorePublishable":  false,
+                        "ReadinessState":  "InternalDiagnostic",
+                        "ConsultantDraftReady":  false,
+                        "ClientDeliverableReady":  false,
+                        "CoverageState":  "Failed",
+                        "CoverageIncomplete":  true,
+                        "ScoreWithheldReasons":  [
+                                                     "Assessment execution failed before a publishable score could be produced."
+                                                 ],
+                        "ReadinessReasons":  [
+                                                 "Deliverable gates were not satisfied for this run.",
+                                                 "Run status requires diagnostic handling: FailedExecution.",
+                                                 "Score publication was withheld for this run."
+                                             ],
+                        "RunWarnings":  [
+
+                                        ],
+                        "RunErrors":  [
+                                          "Assessment execution failed during PreflightValidation: The property \u0027BlockingIssues\u0027 cannot be found on this object. Verify that the property exists."
+                                      ],
+                        "RunFailures":  [
+                                            {
+                                                "FailureType":  "ExecutionFailure",
+                                                "Stage":  "PreflightValidation",
+                                                "Workload":  "Assessment Orchestration",
+                                                "ModuleName":  "",
+                                                "EngineName":  "",
+                                                "Source":  "",
+                                                "Message":  "The property \u0027BlockingIssues\u0027 cannot be found on this object. Verify that the property exists.",
+                                                "ExceptionType":  "System.Management.Automation.PropertyNotFoundException",
+                                                "Timestamp":  "2026-03-30T08:08:03.0031100Z",
+                                                "TimestampUtc":  "2026-03-30T08:08:03.0031100Z"
+                                            }
+                                        ],
+                        "CoverageFailures":  [
+
+                                             ],
+                        "FailedEngines":  [
+
+                                          ],
+                        "ExecutionFailureEngines":  [
+
+                                                    ],
+                        "PartialEvidenceEngines":  [
+
+                                                   ],
+                        "ManualReviewLimitedEngines":  [
+
+                                                       ],
+                        "CoverageBlockingFindingIds":  [
+
+                                                       ],
+                        "CoverageBlockingFindingCount":  0,
+                        "EngineResults":  [
+
+                                          ],
+                        "AssessmentDependencies":  [
+                                                       {
+                                                           "Area":  "Identity posture",
+                                                           "Type":  "OutOfScope",
+                                                           "Description":  "Identity posture is assessed separately by a dedicated Entra ID security assessment solution. This workload-focused tool does not score or claim full identity assurance."
+                                                       },
+                                                       {
+                                                           "Area":  "Workload scope",
+                                                           "Type":  "InScope",
+                                                           "Description":  "This assessment focuses on Exchange Online, SharePoint Online, Microsoft Teams, and Defender for Office 365."
+                                                       },
+                                                       {
+                                                           "Area":  "Cross-workload dependencies",
+                                                           "Type":  "Dependency",
+                                                           "Description":  "Some workload findings reference identity, access-policy, or compliance dependencies, but they do not replace dedicated assessment of those domains."
+                                                       },
+                                                       {
+                                                           "Area":  "Consultant validation",
+                                                           "Type":  "Validation",
+                                                           "Description":  "Manual-review, advisory, and informational findings remain visible for consultant follow-up and tenant-context validation."
+                                                       }
+                                                   ],
+                        "WorkbookExportResult":  {
+                                                     "ExportMode":  "NotAvailable",
+                                                     "WorkbookPath":  "",
+                                                     "PrimaryPath":  null,
+                                                     "FallbackDirectory":  "",
+                                                     "CreatedFiles":  [
+
+                                                                      ],
+                                                     "SummaryPath":  "",
+                                                     "DependencyAvailable":  false,
+                                                     "Succeeded":  false,
+                                                     "FailureMessage":  ""
+                                                 },
+                        "HtmlExportResult":  {
+                                                 "Generated":  false,
+                                                 "OutputPath":  "C:\\Users\\MSI\\Documents\\office365-assess\\M365-Security-Assessment\\Output\\M365-Assessment-20260330-090802.html",
+                                                 "AllowHtmlDelivery":  false,
+                                                 "DeliverableReady":  false,
+                                                 "RenderSucceeded":  false,
+                                                 "RenderFailed":  false,
+                                                 "FailureMessage":  "Assessment execution failed before HTML could be produced.",
+                                                 "WatermarkedAsDiagnostic":  true
+                                             },
+                        "FindingSummary":  {
+                                               "TotalFindings":  0,
+                                               "ScoredFindingCount":  0,
+                                               "AdvisoryFindingCount":  0,
+                                               "ManualReviewFindingCount":  0,
+                                               "CoverageFindingCount":  0,
+                                               "InformationalFindingCount":  0
+                                           },
+                        "ManualReviewHeavyPillars":  [
+
+                                                     ],
+                        "RemediationContentLoaded":  false,
+                        "ParentHost":  "Windows PowerShell 5.1.26100.7462 (Desktop)",
+                        "ParentPowerShellEdition":  "Desktop",
+                        "ParentPowerShellVersion":  "5.1.26100.7462",
+                        "ChildRuntimeModel":  "Windows PowerShell 5.1 child-process isolation",
+                        "RuntimeScratchPath":  "C:\\Users\\MSI\\Documents\\office365-assess\\M365-Security-Assessment\\Output\\.runtime\\M365-Assessment-20260330-090802",
+                        "ChildProcessArtifactsRetained":  false,
+                        "ConnectionResults":  {
+                                                  "Graph":  {
+                                                                "Workload":  "Graph",
+                                                                "ModuleName":  "Microsoft.Graph.Authentication",
+                                                                "Required":  true,
+                                                                "Attempted":  false,
+                                                                "Connected":  false,
+                                                                "AuthMode":  "BrowserInteractive",
+                                                                "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                                "FailureMessage":  "",
+                                                                "ExceptionType":  "",
+                                                                "ReusedSession":  false,
+                                                                "ResolutionSource":  "",
+                                                                "IsGuessed":  false,
+                                                                "CandidateTargets":  [
+
+                                                                                     ],
+                                                                "AttemptedAuthMethods":  [
+
+                                                                                         ],
+                                                                "AttemptFailures":  [
+
+                                                                                    ],
+                                                                "TimestampUtc":  null,
+                                                                "Scopes":  [
+
+                                                                           ],
+                                                                "ModuleVersion":  "",
+                                                                "SessionReset":  "",
+                                                                "SessionResetMessage":  ""
+                                                            },
+                                                  "ExchangeOnline":  {
+                                                                         "Workload":  "Exchange Online",
+                                                                         "ModuleName":  "ExchangeOnlineManagement",
+                                                                         "Required":  true,
+                                                                         "Attempted":  false,
+                                                                         "Connected":  false,
+                                                                         "AuthMode":  "BrowserInteractiveNoWAM",
+                                                                         "Target":  "",
+                                                                         "FailureMessage":  "",
+                                                                         "ExceptionType":  "",
+                                                                         "ReusedSession":  false,
+                                                                         "ResolutionSource":  "",
+                                                                         "IsGuessed":  false,
+                                                                         "CandidateTargets":  [
+
+                                                                                              ],
+                                                                         "AttemptedAuthMethods":  [
+
+                                                                                                  ],
+                                                                         "AttemptFailures":  [
+
+                                                                                             ],
+                                                                         "TimestampUtc":  null,
+                                                                         "Scopes":  [
+
+                                                                                    ],
+                                                                         "ModuleVersion":  "",
+                                                                         "SessionReset":  "",
+                                                                         "SessionResetMessage":  ""
+                                                                     },
+                                                  "SharePointOnline":  {
+                                                                           "Workload":  "SharePoint Online",
+                                                                           "ModuleName":  "Microsoft.Online.SharePoint.PowerShell",
+                                                                           "Required":  true,
+                                                                           "Attempted":  false,
+                                                                           "Connected":  false,
+                                                                           "AuthMode":  "BrowserOrderedAttempts",
+                                                                           "Target":  "",
+                                                                           "FailureMessage":  "",
+                                                                           "ExceptionType":  "",
+                                                                           "ReusedSession":  false,
+                                                                           "ResolutionSource":  "",
+                                                                           "IsGuessed":  false,
+                                                                           "CandidateTargets":  [
+
+                                                                                                ],
+                                                                           "AttemptedAuthMethods":  [
+
+                                                                                                    ],
+                                                                           "AttemptFailures":  [
+
+                                                                                               ],
+                                                                           "TimestampUtc":  null,
+                                                                           "Scopes":  [
+
+                                                                                      ],
+                                                                           "ModuleVersion":  "",
+                                                                           "SessionReset":  "",
+                                                                           "SessionResetMessage":  ""
+                                                                       },
+                                                  "MicrosoftTeams":  {
+                                                                         "Workload":  "Microsoft Teams",
+                                                                         "ModuleName":  "MicrosoftTeams",
+                                                                         "Required":  true,
+                                                                         "Attempted":  false,
+                                                                         "Connected":  false,
+                                                                         "AuthMode":  "BrowserInteractive",
+                                                                         "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                                         "FailureMessage":  "",
+                                                                         "ExceptionType":  "",
+                                                                         "ReusedSession":  false,
+                                                                         "ResolutionSource":  "",
+                                                                         "IsGuessed":  false,
+                                                                         "CandidateTargets":  [
+
+                                                                                              ],
+                                                                         "AttemptedAuthMethods":  [
+
+                                                                                                  ],
+                                                                         "AttemptFailures":  [
+
+                                                                                             ],
+                                                                         "TimestampUtc":  null,
+                                                                         "Scopes":  [
+
+                                                                                    ],
+                                                                         "ModuleVersion":  "",
+                                                                         "SessionReset":  "",
+                                                                         "SessionResetMessage":  ""
+                                                                     },
+                                                  "Teams":  {
+                                                                "Workload":  "Teams",
+                                                                "ModuleName":  "MicrosoftTeams",
+                                                                "Required":  true,
+                                                                "Attempted":  false,
+                                                                "Connected":  false,
+                                                                "AuthMode":  "BrowserInteractive",
+                                                                "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                                "FailureMessage":  "",
+                                                                "ExceptionType":  "",
+                                                                "ReusedSession":  false,
+                                                                "ResolutionSource":  "",
+                                                                "IsGuessed":  false,
+                                                                "CandidateTargets":  [
+
+                                                                                     ],
+                                                                "AttemptedAuthMethods":  [
+
+                                                                                         ],
+                                                                "AttemptFailures":  [
+
+                                                                                    ],
+                                                                "TimestampUtc":  null,
+                                                                "Scopes":  [
+
+                                                                           ],
+                                                                "ModuleVersion":  "",
+                                                                "SessionReset":  "",
+                                                                "SessionResetMessage":  ""
+                                                            },
+                                                  "Defender":  {
+                                                                   "Workload":  "Defender",
+                                                                   "ModuleName":  "Graph+ExchangeOnline",
+                                                                   "Required":  true,
+                                                                   "Attempted":  false,
+                                                                   "Connected":  false,
+                                                                   "AuthMode":  "Derived",
+                                                                   "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                                   "FailureMessage":  "",
+                                                                   "ExceptionType":  "",
+                                                                   "ReusedSession":  false,
+                                                                   "ResolutionSource":  "",
+                                                                   "IsGuessed":  false,
+                                                                   "CandidateTargets":  [
+
+                                                                                        ],
+                                                                   "AttemptedAuthMethods":  [
+
+                                                                                            ],
+                                                                   "AttemptFailures":  [
+
+                                                                                       ],
+                                                                   "TimestampUtc":  null,
+                                                                   "Scopes":  [
+
+                                                                              ],
+                                                                   "ModuleVersion":  "",
+                                                                   "SessionReset":  "",
+                                                                   "SessionResetMessage":  ""
+                                                               }
+                                              },
+                        "WorkbookExportMode":  "NotAvailable",
+                        "HtmlReportGenerated":  false
+                    },
+    "GeneratedAtUtc":  "2026-03-30T08:08:02.9478379Z",
+    "TenantId":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+    "TenantName":  "",
+    "PrimaryDomain":  "",
+    "InitialDomain":  "",
+    "ConnectedModules":  {
+                             "Graph":  false,
+                             "ExchangeOnline":  false,
+                             "SharePointOnline":  false,
+                             "MicrosoftTeams":  false
+                         },
+    "ExecutionMode":  "Strict",
+    "RunState":  {
+                     "SchemaVersion":  1,
+                     "AssessmentBuildVersion":  "2026.03.26.1",
+                     "GeneratedAtUtc":  "2026-03-30T08:08:02.9478379Z",
+                     "ExecutionMode":  "Strict",
+                     "RunStatus":  "FailedExecution",
+                     "DeliverableReady":  false,
+                     "ScorePublishable":  false,
+                     "ReadinessState":  "InternalDiagnostic",
+                     "ConsultantDraftReady":  false,
+                     "ClientDeliverableReady":  false,
+                     "CoverageState":  "Failed",
+                     "CoverageIncomplete":  true,
+                     "ScoreWithheldReasons":  [
+                                                  "Assessment execution failed before a publishable score could be produced."
+                                              ],
+                     "ReadinessReasons":  [
+                                              "Deliverable gates were not satisfied for this run.",
+                                              "Run status requires diagnostic handling: FailedExecution.",
+                                              "Score publication was withheld for this run."
+                                          ],
+                     "RunWarnings":  [
+
+                                     ],
+                     "RunErrors":  [
+                                       "Assessment execution failed during PreflightValidation: The property \u0027BlockingIssues\u0027 cannot be found on this object. Verify that the property exists."
+                                   ],
+                     "RunFailures":  [
+                                         {
+                                             "FailureType":  "ExecutionFailure",
+                                             "Stage":  "PreflightValidation",
+                                             "Workload":  "Assessment Orchestration",
+                                             "ModuleName":  "",
+                                             "EngineName":  "",
+                                             "Source":  "",
+                                             "Message":  "The property \u0027BlockingIssues\u0027 cannot be found on this object. Verify that the property exists.",
+                                             "ExceptionType":  "System.Management.Automation.PropertyNotFoundException",
+                                             "Timestamp":  "2026-03-30T08:08:03.0031100Z",
+                                             "TimestampUtc":  "2026-03-30T08:08:03.0031100Z"
+                                         }
+                                     ],
+                     "CoverageFailures":  [
+
+                                          ],
+                     "FailedEngines":  [
+
+                                       ],
+                     "ExecutionFailureEngines":  [
+
+                                                 ],
+                     "PartialEvidenceEngines":  [
+
+                                                ],
+                     "ManualReviewLimitedEngines":  [
+
+                                                    ],
+                     "CoverageBlockingFindingIds":  [
+
+                                                    ],
+                     "CoverageBlockingFindingCount":  0,
+                     "EngineResults":  [
+
+                                       ],
+                     "AssessmentDependencies":  [
+                                                    {
+                                                        "Area":  "Identity posture",
+                                                        "Type":  "OutOfScope",
+                                                        "Description":  "Identity posture is assessed separately by a dedicated Entra ID security assessment solution. This workload-focused tool does not score or claim full identity assurance."
+                                                    },
+                                                    {
+                                                        "Area":  "Workload scope",
+                                                        "Type":  "InScope",
+                                                        "Description":  "This assessment focuses on Exchange Online, SharePoint Online, Microsoft Teams, and Defender for Office 365."
+                                                    },
+                                                    {
+                                                        "Area":  "Cross-workload dependencies",
+                                                        "Type":  "Dependency",
+                                                        "Description":  "Some workload findings reference identity, access-policy, or compliance dependencies, but they do not replace dedicated assessment of those domains."
+                                                    },
+                                                    {
+                                                        "Area":  "Consultant validation",
+                                                        "Type":  "Validation",
+                                                        "Description":  "Manual-review, advisory, and informational findings remain visible for consultant follow-up and tenant-context validation."
+                                                    }
+                                                ],
+                     "WorkbookExportResult":  {
+                                                  "ExportMode":  "NotAvailable",
+                                                  "WorkbookPath":  "",
+                                                  "PrimaryPath":  null,
+                                                  "FallbackDirectory":  "",
+                                                  "CreatedFiles":  [
+
+                                                                   ],
+                                                  "SummaryPath":  "",
+                                                  "DependencyAvailable":  false,
+                                                  "Succeeded":  false,
+                                                  "FailureMessage":  ""
+                                              },
+                     "HtmlExportResult":  {
+                                              "Generated":  false,
+                                              "OutputPath":  "C:\\Users\\MSI\\Documents\\office365-assess\\M365-Security-Assessment\\Output\\M365-Assessment-20260330-090802.html",
+                                              "AllowHtmlDelivery":  false,
+                                              "DeliverableReady":  false,
+                                              "RenderSucceeded":  false,
+                                              "RenderFailed":  false,
+                                              "FailureMessage":  "Assessment execution failed before HTML could be produced.",
+                                              "WatermarkedAsDiagnostic":  true
+                                          },
+                     "FindingSummary":  {
+                                            "TotalFindings":  0,
+                                            "ScoredFindingCount":  0,
+                                            "AdvisoryFindingCount":  0,
+                                            "ManualReviewFindingCount":  0,
+                                            "CoverageFindingCount":  0,
+                                            "InformationalFindingCount":  0
+                                        },
+                     "ManualReviewHeavyPillars":  [
+
+                                                  ],
+                     "RemediationContentLoaded":  false,
+                     "ParentHost":  "Windows PowerShell 5.1.26100.7462 (Desktop)",
+                     "ParentPowerShellEdition":  "Desktop",
+                     "ParentPowerShellVersion":  "5.1.26100.7462",
+                     "ChildRuntimeModel":  "Windows PowerShell 5.1 child-process isolation",
+                     "RuntimeScratchPath":  "C:\\Users\\MSI\\Documents\\office365-assess\\M365-Security-Assessment\\Output\\.runtime\\M365-Assessment-20260330-090802",
+                     "ChildProcessArtifactsRetained":  false,
+                     "ConnectionResults":  {
+                                               "Graph":  {
+                                                             "Workload":  "Graph",
+                                                             "ModuleName":  "Microsoft.Graph.Authentication",
+                                                             "Required":  true,
+                                                             "Attempted":  false,
+                                                             "Connected":  false,
+                                                             "AuthMode":  "BrowserInteractive",
+                                                             "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                             "FailureMessage":  "",
+                                                             "ExceptionType":  "",
+                                                             "ReusedSession":  false,
+                                                             "ResolutionSource":  "",
+                                                             "IsGuessed":  false,
+                                                             "CandidateTargets":  [
+
+                                                                                  ],
+                                                             "AttemptedAuthMethods":  [
+
+                                                                                      ],
+                                                             "AttemptFailures":  [
+
+                                                                                 ],
+                                                             "TimestampUtc":  null,
+                                                             "Scopes":  [
+
+                                                                        ],
+                                                             "ModuleVersion":  "",
+                                                             "SessionReset":  "",
+                                                             "SessionResetMessage":  ""
+                                                         },
+                                               "ExchangeOnline":  {
+                                                                      "Workload":  "Exchange Online",
+                                                                      "ModuleName":  "ExchangeOnlineManagement",
+                                                                      "Required":  true,
+                                                                      "Attempted":  false,
+                                                                      "Connected":  false,
+                                                                      "AuthMode":  "BrowserInteractiveNoWAM",
+                                                                      "Target":  "",
+                                                                      "FailureMessage":  "",
+                                                                      "ExceptionType":  "",
+                                                                      "ReusedSession":  false,
+                                                                      "ResolutionSource":  "",
+                                                                      "IsGuessed":  false,
+                                                                      "CandidateTargets":  [
+
+                                                                                           ],
+                                                                      "AttemptedAuthMethods":  [
+
+                                                                                               ],
+                                                                      "AttemptFailures":  [
+
+                                                                                          ],
+                                                                      "TimestampUtc":  null,
+                                                                      "Scopes":  [
+
+                                                                                 ],
+                                                                      "ModuleVersion":  "",
+                                                                      "SessionReset":  "",
+                                                                      "SessionResetMessage":  ""
+                                                                  },
+                                               "SharePointOnline":  {
+                                                                        "Workload":  "SharePoint Online",
+                                                                        "ModuleName":  "Microsoft.Online.SharePoint.PowerShell",
+                                                                        "Required":  true,
+                                                                        "Attempted":  false,
+                                                                        "Connected":  false,
+                                                                        "AuthMode":  "BrowserOrderedAttempts",
+                                                                        "Target":  "",
+                                                                        "FailureMessage":  "",
+                                                                        "ExceptionType":  "",
+                                                                        "ReusedSession":  false,
+                                                                        "ResolutionSource":  "",
+                                                                        "IsGuessed":  false,
+                                                                        "CandidateTargets":  [
+
+                                                                                             ],
+                                                                        "AttemptedAuthMethods":  [
+
+                                                                                                 ],
+                                                                        "AttemptFailures":  [
+
+                                                                                            ],
+                                                                        "TimestampUtc":  null,
+                                                                        "Scopes":  [
+
+                                                                                   ],
+                                                                        "ModuleVersion":  "",
+                                                                        "SessionReset":  "",
+                                                                        "SessionResetMessage":  ""
+                                                                    },
+                                               "MicrosoftTeams":  {
+                                                                      "Workload":  "Microsoft Teams",
+                                                                      "ModuleName":  "MicrosoftTeams",
+                                                                      "Required":  true,
+                                                                      "Attempted":  false,
+                                                                      "Connected":  false,
+                                                                      "AuthMode":  "BrowserInteractive",
+                                                                      "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                                      "FailureMessage":  "",
+                                                                      "ExceptionType":  "",
+                                                                      "ReusedSession":  false,
+                                                                      "ResolutionSource":  "",
+                                                                      "IsGuessed":  false,
+                                                                      "CandidateTargets":  [
+
+                                                                                           ],
+                                                                      "AttemptedAuthMethods":  [
+
+                                                                                               ],
+                                                                      "AttemptFailures":  [
+
+                                                                                          ],
+                                                                      "TimestampUtc":  null,
+                                                                      "Scopes":  [
+
+                                                                                 ],
+                                                                      "ModuleVersion":  "",
+                                                                      "SessionReset":  "",
+                                                                      "SessionResetMessage":  ""
+                                                                  },
+                                               "Teams":  {
+                                                             "Workload":  "Teams",
+                                                             "ModuleName":  "MicrosoftTeams",
+                                                             "Required":  true,
+                                                             "Attempted":  false,
+                                                             "Connected":  false,
+                                                             "AuthMode":  "BrowserInteractive",
+                                                             "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                             "FailureMessage":  "",
+                                                             "ExceptionType":  "",
+                                                             "ReusedSession":  false,
+                                                             "ResolutionSource":  "",
+                                                             "IsGuessed":  false,
+                                                             "CandidateTargets":  [
+
+                                                                                  ],
+                                                             "AttemptedAuthMethods":  [
+
+                                                                                      ],
+                                                             "AttemptFailures":  [
+
+                                                                                 ],
+                                                             "TimestampUtc":  null,
+                                                             "Scopes":  [
+
+                                                                        ],
+                                                             "ModuleVersion":  "",
+                                                             "SessionReset":  "",
+                                                             "SessionResetMessage":  ""
+                                                         },
+                                               "Defender":  {
+                                                                "Workload":  "Defender",
+                                                                "ModuleName":  "Graph+ExchangeOnline",
+                                                                "Required":  true,
+                                                                "Attempted":  false,
+                                                                "Connected":  false,
+                                                                "AuthMode":  "Derived",
+                                                                "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                                "FailureMessage":  "",
+                                                                "ExceptionType":  "",
+                                                                "ReusedSession":  false,
+                                                                "ResolutionSource":  "",
+                                                                "IsGuessed":  false,
+                                                                "CandidateTargets":  [
+
+                                                                                     ],
+                                                                "AttemptedAuthMethods":  [
+
+                                                                                         ],
+                                                                "AttemptFailures":  [
+
+                                                                                    ],
+                                                                "TimestampUtc":  null,
+                                                                "Scopes":  [
+
+                                                                           ],
+                                                                "ModuleVersion":  "",
+                                                                "SessionReset":  "",
+                                                                "SessionResetMessage":  ""
+                                                            }
+                                           },
+                     "WorkbookExportMode":  "NotAvailable",
+                     "HtmlReportGenerated":  false
+                 },
+    "RunStatus":  "FailedExecution",
+    "ParentHost":  "Windows PowerShell 5.1.26100.7462 (Desktop)",
+    "ParentPowerShellEdition":  "Desktop",
+    "ParentPowerShellVersion":  "5.1.26100.7462",
+    "DeliverableReady":  false,
+    "ReadinessState":  "InternalDiagnostic",
+    "ConsultantDraftReady":  false,
+    "ClientDeliverableReady":  false,
+    "ReadinessReasons":  [
+                             "Deliverable gates were not satisfied for this run.",
+                             "Run status requires diagnostic handling: FailedExecution.",
+                             "Score publication was withheld for this run."
+                         ],
+    "ScorePublishable":  false,
+    "CoverageState":  "Failed",
+    "CoverageFailures":  [
+
+                         ],
+    "RunFailures":  [
+                        {
+                            "FailureType":  "ExecutionFailure",
+                            "Stage":  "PreflightValidation",
+                            "Workload":  "Assessment Orchestration",
+                            "ModuleName":  "",
+                            "EngineName":  "",
+                            "Source":  "",
+                            "Message":  "The property \u0027BlockingIssues\u0027 cannot be found on this object. Verify that the property exists.",
+                            "ExceptionType":  "System.Management.Automation.PropertyNotFoundException",
+                            "Timestamp":  "2026-03-30T08:08:03.0031100Z",
+                            "TimestampUtc":  "2026-03-30T08:08:03.0031100Z"
+                        }
+                    ],
+    "ConnectionResults":  {
+                              "Graph":  {
+                                            "Workload":  "Graph",
+                                            "ModuleName":  "Microsoft.Graph.Authentication",
+                                            "Required":  true,
+                                            "Attempted":  false,
+                                            "Connected":  false,
+                                            "AuthMode":  "BrowserInteractive",
+                                            "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                            "FailureMessage":  "",
+                                            "ExceptionType":  "",
+                                            "ReusedSession":  false,
+                                            "ResolutionSource":  "",
+                                            "IsGuessed":  false,
+                                            "CandidateTargets":  [
+
+                                                                 ],
+                                            "AttemptedAuthMethods":  [
+
+                                                                     ],
+                                            "AttemptFailures":  [
+
+                                                                ],
+                                            "TimestampUtc":  null,
+                                            "Scopes":  [
+
+                                                       ],
+                                            "ModuleVersion":  "",
+                                            "SessionReset":  "",
+                                            "SessionResetMessage":  ""
+                                        },
+                              "ExchangeOnline":  {
+                                                     "Workload":  "Exchange Online",
+                                                     "ModuleName":  "ExchangeOnlineManagement",
+                                                     "Required":  true,
+                                                     "Attempted":  false,
+                                                     "Connected":  false,
+                                                     "AuthMode":  "BrowserInteractiveNoWAM",
+                                                     "Target":  "",
+                                                     "FailureMessage":  "",
+                                                     "ExceptionType":  "",
+                                                     "ReusedSession":  false,
+                                                     "ResolutionSource":  "",
+                                                     "IsGuessed":  false,
+                                                     "CandidateTargets":  [
+
+                                                                          ],
+                                                     "AttemptedAuthMethods":  [
+
+                                                                              ],
+                                                     "AttemptFailures":  [
+
+                                                                         ],
+                                                     "TimestampUtc":  null,
+                                                     "Scopes":  [
+
+                                                                ],
+                                                     "ModuleVersion":  "",
+                                                     "SessionReset":  "",
+                                                     "SessionResetMessage":  ""
+                                                 },
+                              "SharePointOnline":  {
+                                                       "Workload":  "SharePoint Online",
+                                                       "ModuleName":  "Microsoft.Online.SharePoint.PowerShell",
+                                                       "Required":  true,
+                                                       "Attempted":  false,
+                                                       "Connected":  false,
+                                                       "AuthMode":  "BrowserOrderedAttempts",
+                                                       "Target":  "",
+                                                       "FailureMessage":  "",
+                                                       "ExceptionType":  "",
+                                                       "ReusedSession":  false,
+                                                       "ResolutionSource":  "",
+                                                       "IsGuessed":  false,
+                                                       "CandidateTargets":  [
+
+                                                                            ],
+                                                       "AttemptedAuthMethods":  [
+
+                                                                                ],
+                                                       "AttemptFailures":  [
+
+                                                                           ],
+                                                       "TimestampUtc":  null,
+                                                       "Scopes":  [
+
+                                                                  ],
+                                                       "ModuleVersion":  "",
+                                                       "SessionReset":  "",
+                                                       "SessionResetMessage":  ""
+                                                   },
+                              "MicrosoftTeams":  {
+                                                     "Workload":  "Microsoft Teams",
+                                                     "ModuleName":  "MicrosoftTeams",
+                                                     "Required":  true,
+                                                     "Attempted":  false,
+                                                     "Connected":  false,
+                                                     "AuthMode":  "BrowserInteractive",
+                                                     "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                                     "FailureMessage":  "",
+                                                     "ExceptionType":  "",
+                                                     "ReusedSession":  false,
+                                                     "ResolutionSource":  "",
+                                                     "IsGuessed":  false,
+                                                     "CandidateTargets":  [
+
+                                                                          ],
+                                                     "AttemptedAuthMethods":  [
+
+                                                                              ],
+                                                     "AttemptFailures":  [
+
+                                                                         ],
+                                                     "TimestampUtc":  null,
+                                                     "Scopes":  [
+
+                                                                ],
+                                                     "ModuleVersion":  "",
+                                                     "SessionReset":  "",
+                                                     "SessionResetMessage":  ""
+                                                 },
+                              "Teams":  {
+                                            "Workload":  "Teams",
+                                            "ModuleName":  "MicrosoftTeams",
+                                            "Required":  true,
+                                            "Attempted":  false,
+                                            "Connected":  false,
+                                            "AuthMode":  "BrowserInteractive",
+                                            "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                            "FailureMessage":  "",
+                                            "ExceptionType":  "",
+                                            "ReusedSession":  false,
+                                            "ResolutionSource":  "",
+                                            "IsGuessed":  false,
+                                            "CandidateTargets":  [
+
+                                                                 ],
+                                            "AttemptedAuthMethods":  [
+
+                                                                     ],
+                                            "AttemptFailures":  [
+
+                                                                ],
+                                            "TimestampUtc":  null,
+                                            "Scopes":  [
+
+                                                       ],
+                                            "ModuleVersion":  "",
+                                            "SessionReset":  "",
+                                            "SessionResetMessage":  ""
+                                        },
+                              "Defender":  {
+                                               "Workload":  "Defender",
+                                               "ModuleName":  "Graph+ExchangeOnline",
+                                               "Required":  true,
+                                               "Attempted":  false,
+                                               "Connected":  false,
+                                               "AuthMode":  "Derived",
+                                               "Target":  "8fa02f83-ba32-431a-9bdb-35acb1ed319e",
+                                               "FailureMessage":  "",
+                                               "ExceptionType":  "",
+                                               "ReusedSession":  false,
+                                               "ResolutionSource":  "",
+                                               "IsGuessed":  false,
+                                               "CandidateTargets":  [
+
+                                                                    ],
+                                               "AttemptedAuthMethods":  [
+
+                                                                        ],
+                                               "AttemptFailures":  [
+
+                                                                   ],
+                                               "TimestampUtc":  null,
+                                               "Scopes":  [
+
+                                                          ],
+                                               "ModuleVersion":  "",
+                                               "SessionReset":  "",
+                                               "SessionResetMessage":  ""
+                                           }
+                          },
+    "AssessmentDependencies":  [
+                                   {
+                                       "Area":  "Identity posture",
+                                       "Type":  "OutOfScope",
+                                       "Description":  "Identity posture is assessed separately by a dedicated Entra ID security assessment solution. This workload-focused tool does not score or claim full identity assurance."
+                                   },
+                                   {
+                                       "Area":  "Workload scope",
+                                       "Type":  "InScope",
+                                       "Description":  "This assessment focuses on Exchange Online, SharePoint Online, Microsoft Teams, and Defender for Office 365."
+                                   },
+                                   {
+                                       "Area":  "Cross-workload dependencies",
+                                       "Type":  "Dependency",
+                                       "Description":  "Some workload findings reference identity, access-policy, or compliance dependencies, but they do not replace dedicated assessment of those domains."
+                                   },
+                                   {
+                                       "Area":  "Consultant validation",
+                                       "Type":  "Validation",
+                                       "Description":  "Manual-review, advisory, and informational findings remain visible for consultant follow-up and tenant-context validation."
+                                   }
+                               ],
+    "RunWarnings":  [
+
+                    ],
+    "RunErrors":  [
+                      "Assessment execution failed during PreflightValidation: The property \u0027BlockingIssues\u0027 cannot be found on this object. Verify that the property exists."
+                  ],
+    "WorkbookExport":  {
+                           "ExportMode":  "NotAvailable",
+                           "WorkbookPath":  "",
+                           "PrimaryPath":  null,
+                           "FallbackDirectory":  "",
+                           "CreatedFiles":  [
+
+                                            ],
+                           "SummaryPath":  "",
+                           "DependencyAvailable":  false,
+                           "Succeeded":  false,
+                           "FailureMessage":  ""
+                       },
+    "WorkbookExportResult":  {
+                                 "ExportMode":  "NotAvailable",
+                                 "WorkbookPath":  "",
+                                 "PrimaryPath":  null,
+                                 "FallbackDirectory":  "",
+                                 "CreatedFiles":  [
+
+                                                  ],
+                                 "SummaryPath":  "",
+                                 "DependencyAvailable":  false,
+                                 "Succeeded":  false,
+                                 "FailureMessage":  ""
+                             },
+    "HtmlExportResult":  {
+                             "Generated":  false,
+                             "OutputPath":  "C:\\Users\\MSI\\Documents\\office365-assess\\M365-Security-Assessment\\Output\\M365-Assessment-20260330-090802.html",
+                             "AllowHtmlDelivery":  false,
+                             "DeliverableReady":  false,
+                             "RenderSucceeded":  false,
+                             "RenderFailed":  false,
+                             "FailureMessage":  "Assessment execution failed before HTML could be produced.",
+                             "WatermarkedAsDiagnostic":  true
+                         },
+    "RemediationContentLoaded":  false,
+    "HtmlReportGenerated":  false,
+    "PostureScore":  {
+                         "OverallScore":  null,
+                         "Earned":  0,
+                         "Possible":  0,
+                         "ScorePublishable":  false,
+                         "ScoreWithheldReasons":  [
+                                                      "Assessment execution failed before a publishable score could be produced."
+                                                  ],
+                         "ReadinessState":  "InternalDiagnostic",
+                         "ConsultantDraftReady":  false,
+                         "ClientDeliverableReady":  false,
+                         "ReadinessReasons":  [
+                                                  "Deliverable gates were not satisfied for this run.",
+                                                  "Run status requires diagnostic handling: FailedExecution.",
+                                                  "Score publication was withheld for this run."
+                                              ],
+                         "ScoringMode":  "Strict",
+                         "RunStatus":  "FailedExecution",
+                         "PillarScores":  [
+
+                                          ],
+                         "CoverageFailures":  [
+
+                                              ],
+                         "CoverageIncomplete":  true,
+                         "CoverageWarnings":  [
+
+                                              ],
+                         "FailedEngines":  [
+
+                                           ],
+                         "ManualReviewHeavyPillars":  [
+
+                                                      ],
+                         "CoverageState":  "Failed",
+                         "CoverageGapFindingIds":  [
+
+                                                   ],
+                         "CoverageBlockingFindingIds":  [
+
+                                                        ],
+                         "CoverageBlockingFindingCount":  0,
+                         "ExecutionFailureEngines":  [
+
+                                                     ],
+                         "PartialEvidenceEngines":  [
+
+                                                    ],
+                         "ManualReviewLimitedEngines":  [
+
+                                                        ],
+                         "ScoredFindingCount":  0,
+                         "AdvisoryFindingCount":  0,
+                         "ManualReviewFindingCount":  0,
+                         "CoverageFindingCount":  0,
+                         "InformationalFindingCount":  0,
+                         "FindingSummary":  {
+                                                "TotalFindings":  0,
+                                                "ScoredFindingCount":  0,
+                                                "AdvisoryFindingCount":  0,
+                                                "ManualReviewFindingCount":  0,
+                                                "CoverageFindingCount":  0,
+                                                "InformationalFindingCount":  0
+                                            }
+                     },
+    "PillarScores":  [
+
+                     ],
+    "CoverageIncomplete":  true,
+    "CoverageWarnings":  [
+
+                         ],
+    "FailedEngines":  [
+
+                      ],
+    "ManualReviewHeavyPillars":  [
+
+                                 ],
+    "ScoreWithheldReasons":  [
+                                 "Assessment execution failed before a publishable score could be produced."
+                             ],
+    "EngineResults":  [
+
+                      ],
+    "FindingSummary":  {
+                           "TotalFindings":  0,
+                           "ScoredFindingCount":  0,
+                           "AdvisoryFindingCount":  0,
+                           "ManualReviewFindingCount":  0,
+                           "CoverageFindingCount":  0,
+                           "InformationalFindingCount":  0
+                       },
+    "Findings":  [
+
+                 ]
+}
